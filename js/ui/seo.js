@@ -17,9 +17,23 @@ const setMeta = (attribute, key, value) => setHeadTag(`meta[${attribute}="${key}
   return meta;
 });
 
-export function applySeo({ title, description, path, image = SITE_IMAGE, type = 'website', noindex = false, jsonLd = null }) {
+export function applySeo({ title, description, path, image = SITE_IMAGE, type = 'website', noindex = false, jsonLd = null, lang = 'vi', alternates = null }) {
   const url = `${SITE_URL}${path}`;
   document.title = title;
+  document.documentElement.lang = lang;
+  setMeta('property', 'og:locale', lang === 'en' ? 'en_US' : 'vi_VN');
+
+  // Trang có nhiều bản ngôn ngữ (Giới thiệu): báo cho Google qua thẻ hreflang.
+  document.head.querySelectorAll('link[rel="alternate"][hreflang]').forEach((link) => link.remove());
+  if (alternates) {
+    for (const [code, href] of [...Object.entries(alternates), ['x-default', alternates.vi]]) {
+      const link = document.createElement('link');
+      link.rel = 'alternate';
+      link.hreflang = code;
+      link.href = `${SITE_URL}${href}`;
+      document.head.append(link);
+    }
+  }
 
   setMeta('name', 'description', description);
   setMeta('name', 'robots', noindex ? 'noindex, follow' : 'index, follow, max-image-preview:large');
