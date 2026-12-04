@@ -123,7 +123,7 @@ function sitemap({ seasons, shows }, people) {
   const listed = shows.filter(isIndexable);
   const keys = new Set(listed.map((show) => show.season));
   const entries = [
-    [PATHS.home, today], [PATHS.search, today], [PATHS.tierList, ""], [PATHS.about, ""],
+    [PATHS.home, today], [PATHS.search, today], [PATHS.tierList, ""], [PATHS.about, ""], [PATHS.aboutEn, ""],
     ...PLATFORM_PAGES.map((platform) => [platformPath(platform.slug), today]),
     ...seasons.filter((season) => keys.has(season.key)).map((season) => [seasonPath(season.key), today]),
     ...listed.map((show) => [showPath(show.id, show.title), lastChange(show)]),
@@ -142,6 +142,12 @@ function setHead(template, seo) {
   html = metaName(html, "robots", seo.robots);
   for (const name of ["title", "description", "url", "image", "type"]) html = metaProp(html, name, seo[`og_${name}`]);
   html = html.replace(/<link rel="canonical"[^>]*>/, seo.canonical ? `<link rel="canonical" href="${escapeAttr(seo.canonical)}">` : "");
+  html = html.replace(/<html lang="[^"]*">/, `<html lang="${escapeAttr(seo.lang || "vi")}">`);
+  if (seo.og_locale) html = html.replace(/<meta property="og:locale"[^>]*>/, `<meta property="og:locale" content="${escapeAttr(seo.og_locale)}">`);
+  if (seo.alternates?.length) {
+    const links = seo.alternates.map(([code, href]) => `  <link rel="alternate" hreflang="${escapeAttr(code)}" href="${escapeAttr(href)}">`).join("\n");
+    html = html.replace("</head>", `${links}\n</head>`);
+  }
   if (seo.jsonLd) html = html.replace("</head>", `  <script type="application/ld+json" id="page-jsonld">${seo.jsonLd.replace(/</g, "\\u003c")}</script>\n</head>`);
   return html;
 }
@@ -247,6 +253,9 @@ async function capture(paths) {
         og_title: meta('meta[property="og:title"]'), og_description: meta('meta[property="og:description"]'),
         og_url: meta('meta[property="og:url"]'), og_image: meta('meta[property="og:image"]'), og_type: meta('meta[property="og:type"]'),
         jsonLd: document.head.querySelector("#page-jsonld")?.textContent ?? "",
+        lang: document.documentElement.lang || "vi",
+        og_locale: meta('meta[property="og:locale"]'),
+        alternates: [...document.head.querySelectorAll('link[rel="alternate"][hreflang]')].map((link) => [link.hreflang, link.href]),
         main: main.innerHTML,
       };
     }, path);
@@ -287,7 +296,7 @@ async function main() {
   await writeFile(join(dist, "sitemap.xml"), sitemap(catalog, people));
 
   const paths = [
-    PATHS.home, PATHS.seasons, PATHS.search, PATHS.tierList, PATHS.about,
+    PATHS.home, PATHS.seasons, PATHS.search, PATHS.tierList, PATHS.about, PATHS.aboutEn,
     ...PLATFORM_PAGES.map((platform) => platformPath(platform.slug)),
     ...catalog.seasons.map((season) => seasonPath(season.key)),
     ...catalog.shows.map((show) => showPath(show.id, show.title)),
