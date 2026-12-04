@@ -1,6 +1,31 @@
 /* Nội dung trang Giới thiệu, lấy từ hồ sơ năng lực của nhóm. Sửa số liệu, dự án hoặc liên hệ ở file này. */
 
 export const ABOUT_PAGE = {
+  lang: 'vi',
+  labels: {
+    greeting: 'Xin chào, chúng tôi là',
+    seeWorks: 'Xem dự án tiêu biểu',
+    contactUs: 'Liên hệ hợp tác',
+    logoAlt: 'Logo A4V và linh vật của nhóm',
+    journey: 'Hành trình 20 năm',
+    services: 'Chúng tôi làm gì',
+    reasons: 'Vì sao chọn A4VFamily',
+    partners: 'Đối tác tiêu biểu',
+    partnerLogo: 'Logo',
+    works: 'Dự án tiêu biểu',
+    worksNote: 'Một phần trong gần 1000 dự án phim bộ và phim điện ảnh mà nhóm đã thực hiện.',
+    series: 'Phim bộ',
+    movies: 'Phim điện ảnh',
+    poster: 'Poster',
+    schedule: 'Về lịch chiếu trên a4vf.net',
+    scheduleIntro: 'tổng hợp lịch chiếu anime có bản quyền tại Việt Nam. Website không lưu trữ video và không tải phim lên máy chủ.',
+    scheduleTime: 'Giờ chiếu theo giờ Việt Nam (UTC+7) và được ghi riêng cho từng nền tảng.',
+    seeSchedule: 'Xem lịch chiếu',
+    contactTitle: 'Cùng đưa anime đến gần khán giả Việt',
+    contactText: 'Bạn cần dịch thuật Anime, Manga, Game? Hãy liên hệ với nhóm.',
+    nightAlt: 'Tranh phố đêm phong cách anime',
+    languageNav: 'Chọn ngôn ngữ',
+  },
   tagline: 'Nhóm dịch thuật anime bản quyền',
   intro: 'A4VFamily là nhóm dịch anime từ tiếng Nhật sang tiếng Việt với 20 năm kinh nghiệm và gần 1000 dự án đã hoàn thành, đồng hành cùng các nền tảng phát hành anime bản quyền trong và ngoài Việt Nam.',
   stats: [
