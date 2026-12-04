@@ -2898,6 +2898,62 @@ a.tier-item {
   text-shadow: 0 1px 2px rgba(17, 26, 51, 0.55);
 }
 
+/* Chọn ngôn ngữ ngay dưới banner. */
+.about-lang-switch {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  margin: 1rem 0 0;
+}
+
+.about-lang-switch > .icon {
+  color: var(--about-ink);
+  font-size: 1.5rem;
+}
+
+.about-lang-switch a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: var(--target);
+  padding: 0.375rem 1rem 0.375rem 0.5rem;
+  background: #ffffff;
+  border: 2px solid var(--about-ink);
+  border-radius: 999px;
+  box-shadow: 2px 2px 0 var(--about-ink);
+  color: var(--about-ink);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.about-lang-switch__code {
+  display: inline-grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  background: var(--about-yellow);
+  border: 2px solid var(--about-ink);
+  border-radius: 50%;
+  font-size: 0.75rem;
+}
+
+.about-lang-switch a[aria-current="page"] {
+  background: var(--about-ink);
+  color: #ffffff;
+}
+
+.about-lang-switch a[aria-current="page"] .about-lang-switch__code {
+  border-color: #ffffff;
+  color: var(--about-ink);
+}
+
+.about-lang-switch a:not([aria-current]):hover,
+.about-lang-switch a:not([aria-current]):focus-visible {
+  transform: translate(-1px, -1px);
+  box-shadow: 3px 3px 0 var(--about-ink);
+}
+
 .about-hero__actions {
   display: flex;
   flex-wrap: wrap;
