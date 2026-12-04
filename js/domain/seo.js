@@ -47,12 +47,38 @@ export const aboutSeo = () => ({
   title: withBrand('Giới thiệu nhóm dịch anime 20 năm kinh nghiệm'),
   description: 'A4VFamily là nhóm dịch anime Nhật - Việt với 20 năm kinh nghiệm và gần 1000 dự án, cung cấp dịch thuật, lồng tiếng và marketing cho anime bản quyền.',
   path: PATHS.about,
+  lang: 'vi',
+  alternates: { vi: PATHS.about, en: PATHS.aboutEn },
   jsonLd: [{
     '@context': 'https://schema.org',
     '@type': 'AboutPage',
     url: absolute(PATHS.about),
     name: `Giới thiệu ${SITE_NAME}`,
     inLanguage: 'vi',
+    mainEntity: {
+      '@type': 'Organization',
+      '@id': `${SITE_URL}/#organization`,
+      name: SITE_NAME,
+      url: `${SITE_URL}/`,
+      foundingDate: '2006',
+      email: 'a4vtranslation@gmail.com',
+      knowsLanguage: ['vi', 'ja', 'en', 'zh'],
+    },
+  }],
+});
+
+export const aboutEnSeo = () => ({
+  title: withBrand('About us: anime translation team with 20 years of experience'),
+  description: 'A4VFamily translates anime from Japanese into Vietnamese, with 20 years of experience and nearly 1,000 projects in translation, dubbing and marketing for licensed anime.',
+  path: PATHS.aboutEn,
+  lang: 'en',
+  alternates: { vi: PATHS.about, en: PATHS.aboutEn },
+  jsonLd: [{
+    '@context': 'https://schema.org',
+    '@type': 'AboutPage',
+    url: absolute(PATHS.aboutEn),
+    name: `About ${SITE_NAME}`,
+    inLanguage: 'en',
     mainEntity: {
       '@type': 'Organization',
       '@id': `${SITE_URL}/#organization`,
