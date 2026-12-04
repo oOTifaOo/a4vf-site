@@ -9,6 +9,7 @@ export const PATHS = {
   search: '/tim-anime',
   mine: '/phim-cua-toi',
   about: '/gioi-thieu',
+  aboutEn: '/en/about',
   tierList: '/tier-list',
 };
 
