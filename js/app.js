@@ -7,7 +7,7 @@ import { loadArchivedIds, loadArchivedShow, loadSeasonIfArchived, loadSynopsis }
 import { defaultSeason, loadCatalog } from './domain/catalog.js';
 import { isFollowing } from './domain/follow.js';
 import { worksOf } from './domain/people.js';
-import { aboutSeo, homeSeo, mineSeo, notFoundSeo, personSeo, platformSeo, searchSeo, seasonSeo, showSeo, tierListSeo } from './domain/seo.js';
+import { aboutEnSeo, aboutSeo, homeSeo, mineSeo, notFoundSeo, personSeo, platformSeo, searchSeo, seasonSeo, showSeo, tierListSeo } from './domain/seo.js';
 import { html, mount } from './lib/html.js';
 import { hasVietnameseRelease, legacyHashPath, PATHS, seasonKeyFromSlug, showPath } from './lib/paths.js';
 import { initAnalytics, trackPageView } from './ui/analytics.js';
@@ -142,6 +142,12 @@ const ROUTES = [
     nav: 'gioi-thieu',
     seo: aboutSeo,
     render: () => mountAbout(outlet),
+  },
+  {
+    pattern: /^\/en\/about$/,
+    nav: 'gioi-thieu',
+    seo: aboutEnSeo,
+    render: () => mountAbout(outlet, 'en'),
   },
   {
     pattern: /^\/mua\/([a-z]+-\d{4})$/,
