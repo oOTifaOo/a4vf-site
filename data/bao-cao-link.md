@@ -1,13 +1,13 @@
 # Báo cáo kiểm tra link
 
-Chạy lúc 2026-11-30 11:13 giờ Việt Nam. Đã kiểm tra 587 playlist YouTube và 619 trang FPT Play, Bilibili TV.
+Chạy lúc 2026-12-07 11:15 giờ Việt Nam. Đã kiểm tra 587 playlist YouTube và 619 trang FPT Play, Bilibili TV.
 
 - Link hỏng: 1
 - Thiếu link tập mới: 2
 - Có thể gắn nhầm phim: 1
 - Một playlist gắn nhiều phim: 7
 - Chưa có link: 0
-- Không kiểm tra được: 378
+- Không kiểm tra được: 268
 
 ## Link hỏng
 
@@ -19,8 +19,8 @@ Sửa cột link_xem hoặc đánh dấu het_ban_quyen trong Datasheet.
 
 Tập đã chiếu hơn 2 ngày mà chưa có link riêng. Người xem vẫn được mở playlist.
 
-- Pokémon: Chân Trời Mới (POPS, id 158871): tập 158, 159, chưa thấy trong playlist, có thể kênh đăng trễ hoặc lịch sai. https://www.youtube.com/playlist?list=PLHnMhWQQpOSs
-- Trọng giáp hiệp sĩ chuyển sinh bị lưu đày trở nên vô địch nhờ kiến thức về game (Muse Việt Nam, id 180136): tập 21, 22, chưa thấy trong playlist, có thể kênh đăng trễ hoặc lịch sai. https://www.youtube.com/playlist?list=PLdM751AKK4aP_eIasyZhApg9KmoF9Swx5
+- Pokémon: Chân Trời Mới (POPS, id 158871): tập 159, 160, chưa thấy trong playlist, có thể kênh đăng trễ hoặc lịch sai. https://www.youtube.com/playlist?list=PLHnMhWQQpOSs
+- Trọng giáp hiệp sĩ chuyển sinh bị lưu đày trở nên vô địch nhờ kiến thức về game (Muse Việt Nam, id 180136): tập 22, 23, chưa thấy trong playlist, có thể kênh đăng trễ hoặc lịch sai. https://www.youtube.com/playlist?list=PLdM751AKK4aP_eIasyZhApg9KmoF9Swx5
 
 ## Có thể gắn nhầm phim
 
@@ -44,7 +44,7 @@ Có thể đúng nếu kênh gộp nhiều mùa, nhưng nên xem lại.
 
 Không tính là hỏng. Thường do mạng hoặc nền tảng chặn máy kiểm tra.
 
-- Bilibili TV: HTTP 412, mã null: 378 link
+- Bilibili TV: HTTP 412, mã null: 268 link
 
 ## Độ tin cậy theo nền tảng
 
