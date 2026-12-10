@@ -53,20 +53,44 @@ export function languageChip(language) {
   return html`<li class="chip chip--${languageKind(language)}">${language}</li>`;
 }
 
-/** Lỗi thật thì giữ biểu tượng; danh sách trống thì linh vật A4VF ra đỡ buồn. */
-const ERROR_ICONS = new Set(['error', 'cloud_off', 'link_off']);
+/** Ảnh Vi-chan, linh vật của nhóm (images/vi-chan). Kích thước ghi sẵn để trang không bị nhảy khi ảnh tải. */
+export const VICHAN = {
+  'dang-chay': [136, 200], 'lac-duong': [303, 480], 'tim-kiem': [259, 300], 'tim-kiem-2': [236, 300],
+  'trai-tim': [216, 300], 'uong-tra': [196, 300], 'ho-nhin': [300, 217], 'xin-loi': [216, 300],
+  like: [112, 128], loa: [160, 155], 'kinh-lup': [138, 160],
+  chao: [145, 220], noel: [214, 220], 'li-xi': [171, 220], quat: [212, 220], 'co-ro': [176, 220],
+};
+
+export function vichan(name, className, { lazy = true } = {}) {
+  const [width, height] = VICHAN[name];
+  return html`<img class="${className}" src="/images/vi-chan/${name}.webp" width="${width}" height="${height}" alt=""
+    ${lazy ? html`loading="lazy" decoding="async"` : ''}>`;
+}
+
+/** Mỗi tình huống trống hoặc lỗi có một biểu cảm Vi-chan riêng. */
+const EMPTY_MASCOTS = {
+  search_off: 'tim-kiem',
+  filter_list_off: 'tim-kiem-2',
+  star: 'trai-tim',
+  event_busy: 'uong-tra',
+  movie: 'ho-nhin',
+  error: 'xin-loi',
+  cloud_off: 'xin-loi',
+  link_off: 'xin-loi',
+};
 
 export function emptyState(iconName, message) {
-  const art = ERROR_ICONS.has(iconName)
-    ? icon(iconName)
-    : html`<img class="empty-state__mascot" src="/images/linh-vat-404.webp" width="389" height="640" alt="" loading="lazy" decoding="async">`;
+  const art = vichan(EMPTY_MASCOTS[iconName] ?? 'ho-nhin', 'empty-state__mascot');
   return html`<div class="empty-state">${art}<p class="mb-0">${message}</p></div>`;
 }
 
-/** Vòng hoa anh đào thay vòng xoay chờ mặc định. */
+/** Vi-chan chạy tung tăng cạnh vòng hoa anh đào trong lúc chờ. */
 export const sakuraLoader = (label = 'Đang tải…') => html`
   <div class="sakura-loader" role="status">
-    <span class="sakura-loader__ring" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+    <span class="sakura-loader__art" aria-hidden="true">
+      ${vichan('dang-chay', 'sakura-loader__mascot', { lazy: false })}
+      <span class="sakura-loader__ring"><i></i><i></i><i></i><i></i><i></i></span>
+    </span>
     <span class="sakura-loader__text">${label}</span>
   </div>`;
 
