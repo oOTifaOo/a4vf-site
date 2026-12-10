@@ -1,6 +1,6 @@
 /* Báo lỗi từng phim và Hòm thư góp ý: một cửa sổ chung, gửi tới Apps Script để ghi vào spreadsheet. */
 
-import { icon } from '../components/common.js';
+import { icon, vichan } from '../components/common.js';
 import { CONTACT_EMAIL, REPORT_ENDPOINT, REPORT_FORMS } from '../config.js';
 import { html, mount } from '../lib/html.js';
 import { notify } from './feedback.js';
@@ -45,6 +45,7 @@ function formTemplate(form, show) {
   return html`
     <form class="modal-content" novalidate>
       <header class="modal-header">
+        ${vichan(show ? 'kinh-lup' : 'loa', 'report-mascot', { lazy: false })}
         <div class="report-heading">
           <h2 class="modal-title" id="report-title">${form.title}</h2>
           <p>${show ? show.title : form.intro}</p>
