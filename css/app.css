@@ -356,6 +356,71 @@ time,
   animation: not-found-bob 3.2s ease-in-out infinite;
 }
 
+/* ---------- Vi-chan, linh vật A4VF ---------- */
+.sakura-loader__art {
+  display: flex;
+  align-items: flex-end;
+  gap: 0.25rem;
+}
+
+.sakura-loader__mascot {
+  width: auto;
+  height: 4.5rem;
+  animation: vichan-hop 0.6s ease-in-out infinite alternate;
+}
+
+@keyframes vichan-hop {
+  from { transform: translateY(0); }
+  to { transform: translateY(-6px); }
+}
+
+.site-footer__inner {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-areas: "about mascot" "list mascot";
+  column-gap: 1rem;
+  align-items: end;
+}
+
+.site-footer__about { grid-area: about; }
+.site-footer__list { grid-area: list; }
+
+.site-footer__mascot {
+  grid-area: mascot;
+  width: auto;
+  height: 5.5rem;
+  transform-origin: bottom center;
+  transition: transform 0.2s ease;
+}
+
+.site-footer__mascot:hover {
+  transform: rotate(-6deg) scale(1.06);
+}
+
+@media (min-width: 768px) {
+  .site-footer__mascot { height: 7rem; }
+}
+
+.vichan-toast {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  text-align: left;
+}
+
+.vichan-toast__mascot {
+  flex: none;
+  width: auto;
+  height: 3.5rem;
+}
+
+.report-mascot {
+  flex: none;
+  width: auto;
+  height: 3.25rem;
+  margin-right: 0.75rem;
+}
+
 .star-burst {
   position: fixed;
   z-index: 1090;
@@ -388,6 +453,7 @@ time,
 @media (prefers-reduced-motion: reduce) {
   .sakura-loader__ring,
   .sakura-loader__ring i,
+  .sakura-loader__mascot,
   .empty-state__mascot,
   .star-burst {
     animation: none;
