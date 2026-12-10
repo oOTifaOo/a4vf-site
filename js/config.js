@@ -32,7 +32,7 @@ export const GA_MEASUREMENT_ID = 'G-HJQ209GCYN';
  * Đường dẫn Web app của apps-script/bao-loi.gs, kết thúc bằng /exec.
  * Để trống thì web thật ẩn nút báo lỗi và Hòm thư góp ý.
  */
-export const REPORT_ENDPOINT = '';
+export const REPORT_ENDPOINT = 'https://script.google.com/macros/s/AKfycbw0ei9qvPvT5DhGQHQrZzJ2S6Nk4l1rUOaCze_RnNfEcNA_l0lwz4uTLTPO4GACcRz3/exec';
 
 /** Sửa danh sách ở đây thì sửa cả BL_SOURCES trong apps-script/bao-loi.gs. */
 export const REPORT_FORMS = {
