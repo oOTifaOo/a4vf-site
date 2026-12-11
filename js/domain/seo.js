@@ -37,6 +37,14 @@ export const notFoundSeo = (path) => ({
   noindex: true,
 });
 
+/** Danh sách do người dùng tạo: mỗi link một nội dung khác nhau nên không đưa cho Google. */
+export const shareListSeo = (title) => ({
+  title: withBrand(title || 'Danh sách anime'),
+  description: title ? `${title}: danh sách anime Vietsub bản quyền tạo trên ${SITE_NAME}.` : 'Tạo danh sách anime từ kết quả tìm kiếm rồi chia sẻ bằng một đường link.',
+  path: PATHS.list,
+  noindex: true,
+});
+
 export const tierListSeo = () => ({
   title: withBrand('Tạo tier list anime theo mùa'),
   description: 'Tự xếp hạng anime trong mùa theo các hạng S, A, B, C, D rồi tải ảnh tier list về hoặc chia sẻ với bạn bè.',
