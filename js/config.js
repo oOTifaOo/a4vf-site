@@ -2,7 +2,7 @@
 
 export const SITE_NAME = 'A4VFamily';
 export const SITE_URL = 'https://a4vf.net';
-export const SITE_IMAGE = `${SITE_URL}/og-image.png`;
+export const SITE_IMAGE = `${SITE_URL}/og-vi-chan.png`;
 export const SITE_DESCRIPTION = 'Lịch chiếu anime Vietsub và lồng tiếng bản quyền tại Việt Nam, cập nhật theo tuần và theo mùa trên Ani-One, Muse, FPT Play, Netflix.';
 
 /**
