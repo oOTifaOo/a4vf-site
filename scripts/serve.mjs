@@ -18,7 +18,7 @@ const types = {
 const rootFiles = ["index.html", "data.js", "robots.txt", "favicon.ico", "og-image.png", "icon-192.png", "icon-512.png", "icon-maskable-512.png", "apple-touch-icon.png", "sitemap.xml", "manifest.webmanifest", "sw.js", "nhan-su.json"];
 const allowed = (p) => rootFiles.includes(p) || ["logos", "images", "css", "js"].some((d) => p.startsWith(d + sep));
 // Giống rewrite trên host: các đường dẫn trang đều trả về index.html
-const appRoute = /^\/(phim\/\d+(-[a-z0-9-]*)?|mua\/[a-z]+-\d{4}|nen-tang\/[a-z0-9-]+|nhan-su\/[a-z0-9-]+|theo-mua|tim-anime|tier-list|phim-cua-toi|gioi-thieu|en\/about)\/?$/;
+const appRoute = /^\/(phim\/\d+(-[a-z0-9-]*)?|mua\/[a-z]+-\d{4}|nen-tang\/[a-z0-9-]+|nhan-su\/[a-z0-9-]+|theo-mua|tim-anime|tier-list|danh-sach|phim-cua-toi|gioi-thieu|en\/about)\/?$/;
 
 http.createServer(async (req, res) => {
   try {
