@@ -266,6 +266,23 @@ async function capture(paths) {
   return pages;
 }
 
+/** Ảnh xem trước khi chia sẻ link, chụp từ scripts/anh-chia-se.html. Lỗi thì dùng ảnh cũ để link vẫn có ảnh. */
+const SHARE_IMAGE = "og-vi-chan.png";
+async function renderShareImage() {
+  const target = join(dist, SHARE_IMAGE);
+  try {
+    const browser = await chromium.launch();
+    const page = await browser.newPage({ viewport: { width: 1200, height: 630 } });
+    await page.goto(`file://${join(root, "scripts/anh-chia-se.html")}`, { waitUntil: "networkidle" });
+    await page.evaluate(() => document.fonts.ready);
+    await page.screenshot({ path: target });
+    await browser.close();
+  } catch (error) {
+    console.warn(`Không chụp được ảnh chia sẻ, dùng og-image.png: ${error.message}`);
+    await cp(join(root, "og-image.png"), target);
+  }
+}
+
 async function main() {
   const catalog = await loadCatalog();
   const people = await loadPeople();
@@ -283,6 +300,7 @@ async function main() {
   await mkdir(join(dist, "js"), { recursive: true });
   await cp(join(root, "js/theme-init.js"), join(dist, "js/theme-init.js"));
   await Promise.all(STATIC_FILES.map((file) => cp(join(root, file), join(dist, file))));
+  await renderShareImage();
   // Khi đã dựng bản tĩnh, data.js nằm ngay trên website nên không cần đọc từ GitHub Pages nữa.
   const config = await readFile(join(dist, assets, "js/config.js"), "utf8");
   await writeFile(join(dist, assets, "js/config.js"), config.replace(/REMOTE_DATA_URL = '[^']*'/, "REMOTE_DATA_URL = ''"));
