@@ -504,6 +504,132 @@ time,
   display: none;
 }
 
+/* Dòng số kết quả và nút tạo danh sách chia sẻ */
+.search-summary {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.5rem 0.75rem;
+}
+
+.search-summary .filter-bar__count {
+  margin: 0;
+}
+
+.search-summary__list {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  min-height: 2.25rem;
+  color: var(--accent-text);
+}
+
+.search-summary__list[hidden] {
+  display: none;
+}
+
+/* ---------- Danh sách chia sẻ (/danh-sach) ---------- */
+
+.share-list__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 0.75rem 1rem;
+  margin-bottom: 1rem;
+}
+
+.share-list__heading {
+  flex: 1 1 18rem;
+  min-width: 0;
+}
+
+.share-list__title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(1.4rem, 1.1rem + 1.2vw, 1.9rem);
+  overflow-wrap: anywhere;
+}
+
+.share-list__title-input {
+  max-width: 32rem;
+  font-size: 1.15rem;
+  font-weight: 600;
+}
+
+.share-list__meta {
+  margin: 0.25rem 0 0;
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+
+.share-list__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.share-list__actions .btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  min-height: var(--target);
+}
+
+.share-list__note,
+.share-list__hint {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  margin: 0 0 1rem;
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+
+.share-list__rows {
+  display: grid;
+  gap: 0.5rem;
+  max-width: 44rem;
+}
+
+.share-list__row {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.4rem 0.5rem;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-s);
+}
+
+.share-list__index {
+  flex: 0 0 1.5rem;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+
+.share-list__row .poster.share-list__thumb {
+  flex: 0 0 2.5rem;
+  width: 2.5rem;
+  height: 3.5rem;
+  border-radius: 4px;
+  font-size: 0.75rem;
+}
+
+.share-list__name {
+  flex: 1;
+  min-width: 0;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.share-list__row-actions {
+  display: flex;
+  gap: 0.25rem;
+}
+
 @media (min-width: 768px) {
   .search-filters {
     grid-template-columns: repeat(2, minmax(0, 14rem)) minmax(0, 12rem) auto auto 1fr;
