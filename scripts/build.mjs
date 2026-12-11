@@ -301,6 +301,7 @@ async function main() {
     ...catalog.seasons.map((season) => seasonPath(season.key)),
     ...catalog.shows.map((show) => showPath(show.id, show.title)),
     ...people.map(personPagePath),
+    PATHS.list,
     PATHS.mine, // để cuối vì trang này bật bộ lọc "Phim của tôi"
     "/404",
   ];
