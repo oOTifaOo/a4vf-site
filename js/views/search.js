@@ -6,6 +6,7 @@ import { loadArchiveIndex, loadArchiveSynopsis, loadSynopsis } from '../domain/a
 import { freeToggle } from '../components/filters.js';
 import { PLATFORM_PAGES, SEARCH_LANGUAGES } from '../config.js';
 import { allGenres, searchArchive, searchShows } from '../domain/shows.js';
+import { listPath, MAX_LIST_SHOWS } from '../domain/share-list.js';
 import { html, mount } from '../lib/html.js';
 
 const PAGE_SIZE = 24;
@@ -48,7 +49,10 @@ export function mountSearch(root, { catalog, state }) {
         </div>
         <button class="btn btn-link search-filters__clear" type="button" id="search-clear" hidden>Xóa lọc</button>
       </div>
-      <p class="filter-bar__count" id="result-count" role="status" aria-atomic="true"></p>
+      <div class="search-summary">
+        <a class="btn btn-sm search-summary__list" id="search-make-list" href="/danh-sach" hidden>${icon('playlist_add')}Tạo danh sách từ kết quả</a>
+        <p class="filter-bar__count" id="result-count" role="status" aria-atomic="true"></p>
+      </div>
     </form>
     <h2 class="visually-hidden">Kết quả</h2>
     <ul class="season-grid list-unstyled" id="search-results"></ul>
@@ -61,6 +65,7 @@ export function mountSearch(root, { catalog, state }) {
   const count = root.querySelector('#result-count');
   const clear = root.querySelector('#search-clear');
   const more = root.querySelector('#search-more');
+  const makeList = root.querySelector('#search-make-list');
   let archive = [];
 
   // Mô tả nằm ở file riêng theo mùa: chỉ tải cho các phim đang hiện, tải xong vẽ lại một lần.
@@ -91,6 +96,13 @@ export function mountSearch(root, { catalog, state }) {
     const visibleOlder = older.slice(0, Math.max(0, filters.limit - shows.length));
     count.textContent = `${total} anime${widened && total ? ' ở bản dịch khác' : ''}`;
     more.hidden = total <= filters.limit;
+    // Lấy cả các phim chưa hiện vì nút Xem thêm, đúng thứ tự trong kết quả.
+    makeList.hidden = !total;
+    if (total) {
+      const ids = [...shows, ...older].slice(0, MAX_LIST_SHOWS).map(({ id }) => id);
+      makeList.href = `${listPath({ title: filters.query, ids })}&sua`;
+      makeList.title = total > MAX_LIST_SHOWS ? `Danh sách lấy ${MAX_LIST_SHOWS} phim đầu tiên` : '';
+    }
     more.textContent = `Xem thêm (còn ${total - filters.limit} phim)`;
     const visibleShows = shows.slice(0, filters.limit);
     loadMissingSynopses(visibleShows, visibleOlder);
