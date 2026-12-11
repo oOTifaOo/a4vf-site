@@ -7,7 +7,7 @@ import { loadArchivedIds, loadArchivedShow, loadSeasonIfArchived, loadSynopsis }
 import { defaultSeason, loadCatalog } from './domain/catalog.js';
 import { isFollowing } from './domain/follow.js';
 import { worksOf } from './domain/people.js';
-import { aboutEnSeo, aboutSeo, homeSeo, mineSeo, notFoundSeo, personSeo, platformSeo, searchSeo, seasonSeo, showSeo, tierListSeo } from './domain/seo.js';
+import { aboutEnSeo, aboutSeo, homeSeo, mineSeo, notFoundSeo, personSeo, platformSeo, searchSeo, seasonSeo, shareListSeo, showSeo, tierListSeo } from './domain/seo.js';
 import { html, mount } from './lib/html.js';
 import { hasVietnameseRelease, legacyHashPath, PATHS, seasonKeyFromSlug, showPath } from './lib/paths.js';
 import { initAnalytics, trackPageView } from './ui/analytics.js';
@@ -25,6 +25,8 @@ import { mountHome } from './views/home.js';
 import { mountPerson } from './views/person.js';
 import { mountPlatform, platformShows } from './views/platform.js';
 import { mountSearch } from './views/search.js';
+import { mountShareList } from './views/share-list.js';
+import { readList } from './domain/share-list.js';
 import { mountTierList } from './views/tier-list.js';
 import { mountSeasonList } from './views/season-list.js';
 
@@ -188,6 +190,12 @@ const ROUTES = [
       }
       return view;
     },
+  },
+  {
+    pattern: /^\/danh-sach$/,
+    nav: 'tim-anime',
+    seo: () => shareListSeo(readList(location.search).title),
+    render: () => mountShareList(outlet, context()),
   },
   {
     pattern: /^\/tim-anime$/,
