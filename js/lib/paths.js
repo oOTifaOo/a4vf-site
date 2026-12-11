@@ -11,6 +11,7 @@ export const PATHS = {
   about: '/gioi-thieu',
   aboutEn: '/en/about',
   tierList: '/tier-list',
+  list: '/danh-sach',
 };
 
 /** /tier-list?mua=thu-2026. Link chia sẻ thêm dữ liệu bảng sau dấu #. */
