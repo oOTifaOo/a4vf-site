@@ -4,6 +4,7 @@
 import { REMOTE_DATA_URL, SEASON_NAMES } from '../config.js';
 import { loadPeople } from './people.js';
 import { languageKind } from './shows.js';
+import { applyQuickEdits, loadQuickEdits } from './quick-edits.js';
 
 const DUB_PATTERN = /lồng/i;
 
@@ -136,12 +137,14 @@ async function loadDataFile() {
 /** Tải data.js rồi đọc SEASONS và SHOWS do file đó tạo ra. */
 export async function loadCatalog() {
   const people = loadPeople(); // tải song song với data.js
+  const quickEdits = loadQuickEdits(); // chỉnh sửa từ app quản trị, chưa kịp vào data.js
   await loadDataFile();
-  /* global SEASONS, SHOWS */
+  /* global SEASONS, SHOWS, DATA_TIME */
   if (typeof SEASONS === 'undefined' || typeof SHOWS === 'undefined') {
     throw new Error('data.js chưa tải được');
   }
-  return { ...normalizeCatalog(SEASONS, SHOWS), people: await people };
+  const shows = applyQuickEdits(SHOWS, await quickEdits, typeof DATA_TIME === 'number' ? DATA_TIME : 0);
+  return { ...normalizeCatalog(SEASONS, shows), people: await people };
 }
 
 /** Dùng chung cho website và scripts/build.mjs. */
