@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<base target="_top">
+<meta charset="utf-8">
+<style>
+  :root { --bg: #1b1d20; --panel: #212529; --card: #2b3035; --line: #495057; --text: #dee2e6; --strong: #f8f9fa; --muted: #adb5bd; --accent: #1878bd; --header: #2e4fa0; --warn: #ffc107; --ok: #57c785; --bad: #ff7b7b; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text); font: 14px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  button, input, select, textarea { font: inherit; color: inherit; }
+  .top { position: sticky; top: 0; z-index: 5; display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: .6rem 1.2rem; background: var(--header); color: #fff; }
+  .top b { font-size: 1.05rem; }
+  .layout { display: grid; grid-template-columns: 300px minmax(0, 1fr) 260px; min-height: calc(100vh - 48px); }
+  .side { border-right: 1px solid var(--line); padding: 1rem; background: var(--panel); position: sticky; top: 48px; height: calc(100vh - 48px); display: flex; flex-direction: column; gap: .6rem; }
+  .main { padding: 1.2rem 1.5rem 6rem; display: flex; flex-direction: column; gap: 1rem; min-width: 0; }
+  .prev { border-left: 1px solid var(--line); padding: 1rem; background: var(--panel); position: sticky; top: 48px; height: calc(100vh - 48px); }
+  input[type=text], input[type=search], input[type=password], select, textarea { width: 100%; background: var(--card); border: 1px solid var(--line); border-radius: 6px; padding: .45rem .6rem; color: var(--strong); }
+  textarea { resize: vertical; min-height: 5rem; }
+  input:focus, select:focus, textarea:focus, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+  label.f { display: flex; flex-direction: column; gap: .25rem; font-size: .8rem; color: var(--muted); }
+  .hint { font-size: .78rem; color: var(--muted); }
+  .chips { display: flex; gap: .35rem; flex-wrap: wrap; }
+  .chip { border: 1px solid var(--line); background: transparent; border-radius: 999px; padding: .2rem .7rem; font-size: .8rem; cursor: pointer; }
+  .chip[aria-pressed=true] { background: var(--accent); border-color: var(--accent); color: #fff; }
+  .list { overflow-y: auto; flex: 1; display: flex; flex-direction: column; gap: 2px; margin: 0 -.4rem; padding: 0 .4rem; }
+  .item { display: flex; gap: .55rem; align-items: center; padding: .4rem; border-radius: 6px; cursor: pointer; border: 0; background: transparent; text-align: left; width: 100%; }
+  .item:hover { background: #2f343a; }
+  .item[aria-current=true] { background: #3a4047; }
+  .item img, .thumb { width: 32px; height: 46px; object-fit: cover; border-radius: 3px; background: #343a40; flex: none; }
+  .item .t { color: var(--strong); font-size: .85rem; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  .item .s { color: var(--muted); font-size: .72rem; }
+  .sec { font-weight: 600; color: var(--strong); border-bottom: 1px solid var(--line); padding-bottom: .3rem; display: flex; justify-content: space-between; align-items: center; }
+  .btn { white-space: nowrap; border: 1px solid #6c757d; background: transparent; border-radius: 6px; padding: .4rem .9rem; cursor: pointer; }
+  .btn:hover { background: #343a40; }
+  .btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; padding: .5rem 1.4rem; font-weight: 600; }
+  .btn.small { padding: .15rem .6rem; font-size: .8rem; }
+  .btn:disabled { opacity: .55; cursor: wait; }
+  .row { background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: .75rem; display: grid; grid-template-columns: 1.2fr 1fr .9fr auto; gap: .6rem; align-items: end; }
+  .row.new { border-style: dashed; }
+  .row details { grid-column: 1 / -1; }
+  .row summary { cursor: pointer; color: #9ec5fe; font-size: .82rem; }
+  .row .more { display: grid; grid-template-columns: 1fr 120px; gap: .6rem; margin-top: .6rem; }
+  .row .more .wide { grid-column: 1 / -1; }
+  .toggles { display: flex; gap: .3rem; flex-wrap: wrap; }
+  .toggles label { display: inline-flex; align-items: center; gap: .3rem; border: 1px solid var(--line); border-radius: 999px; padding: .2rem .6rem; font-size: .8rem; cursor: pointer; }
+  .toggles input { margin: 0; }
+  .toggles label:has(input:checked) { background: #1f5fb4; border-color: #1f5fb4; color: #fff; }
+  .bar { position: fixed; bottom: 0; left: 300px; right: 260px; display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: .7rem 1.5rem; background: var(--panel); border-top: 1px solid var(--line); }
+  .status { font-size: .85rem; }
+  .status.ok { color: var(--ok); } .status.bad { color: var(--bad); } .status.warn { color: var(--warn); }
+  .empty { margin: 4rem auto; text-align: center; color: var(--muted); max-width: 26rem; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
+  .card img { width: 100%; aspect-ratio: 2 / 3; object-fit: cover; display: block; background: #343a40; }
+  .card .b { padding: .6rem; display: flex; flex-direction: column; gap: .25rem; }
+  .card .ttl { color: var(--strong); font-weight: 600; }
+  .tag { display: inline-block; font-size: .72rem; background: #343a40; border-radius: 4px; padding: .05rem .4rem; margin: 0 .2rem .2rem 0; }
+  .tag.blue { background: #1f5fb4; color: #fff; }
+  dialog { background: var(--panel); color: var(--text); border: 1px solid var(--line); border-radius: 10px; max-width: 34rem; width: 92vw; padding: 1.2rem 1.4rem; }
+  dialog::backdrop { background: rgba(0, 0, 0, .55); }
+  dialog h2 { margin: 0 0 .8rem; font-size: 1.1rem; color: var(--strong); }
+  dialog h3 { margin: 1rem 0 .4rem; font-size: .95rem; color: var(--strong); }
+  .inline { display: flex; gap: .5rem; align-items: center; }
+  .warn-text { color: var(--warn); }
+  a { color: #9ec5fe; }
+  [hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<header class="top">
+  <b>A4VFamily · Quản trị</b>
+  <span class="inline"><span id="data-note" class="hint" style="color:#dbe4ff"></span><button class="btn small" id="open-settings" style="color:#fff;border-color:#c7d2fe">Cài đặt</button></span>
+</header>
+<div class="layout">
+  <aside class="side">
+    <input type="search" id="q" placeholder="Tên phim hoặc mã AniList" autocomplete="off" aria-label="Tìm phim">
+    <div class="chips" role="group" aria-label="Lọc">
+      <button class="chip" data-filter="all" aria-pressed="true">Tất cả</button>
+      <button class="chip" data-filter="nosheet" aria-pressed="false">Chưa có Sheet</button>
+      <button class="chip" data-filter="sheet" aria-pressed="false">Có trong Sheet</button>
+    </div>
+    <div class="hint" id="count"></div>
+    <div class="list" id="list" role="list"></div>
+  </aside>
+
+  <main class="main" id="main">
+    <div class="empty" id="empty">Chọn một phim ở cột trái để sửa. Phim mùa cũ không có trong danh sách thì gõ thẳng mã AniList rồi nhấn Enter.</div>
+    <form id="form" hidden autocomplete="off">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:1rem;margin-bottom:1rem">
+        <div>
+          <div id="f-title" style="font-size:1.25rem;font-weight:600;color:var(--strong)"></div>
+          <div class="hint" id="f-meta"></div>
+        </div>
+        <a class="btn small" id="f-link" target="_blank" rel="noopener">Mở trên web ↗</a>
+      </div>
+
+      <div class="sec">Thông tin</div>
+      <div style="display:flex;flex-direction:column;gap:.7rem;margin:.7rem 0 1.2rem">
+        <label class="f">Tên tiếng Việt (ten_viet)
+          <input type="text" id="f-ten" maxlength="200">
+          <span class="hint" id="f-ten-hint"></span>
+        </label>
+        <label class="f">Nội dung (mo_ta)
+          <textarea id="f-mota" rows="5" maxlength="4000"></textarea>
+          <span class="hint" id="f-mota-hint"></span>
+        </label>
+      </div>
+
+      <div class="sec">Nền tảng và lịch chiếu <button type="button" class="btn small" id="add-row">+ Thêm nền tảng</button></div>
+      <div class="hint" style="margin:.4rem 0 .6rem">Mỗi hàng là một dòng trong Sheet1. Không xoá dòng ở đây: nền tảng gỡ phim thì bật "Hết BQ".</div>
+      <div id="rows" style="display:flex;flex-direction:column;gap:.6rem"></div>
+      <datalist id="platforms"></datalist>
+      <datalist id="languages"><option value="Vietsub"><option value="Lồng tiếng"><option value="Engsub"></datalist>
+    </form>
+  </main>
+
+  <aside class="prev">
+    <div class="hint" style="margin-bottom:.4rem">Xem trước thẻ phim</div>
+    <div class="card" id="preview" hidden>
+      <img id="p-img" alt="">
+      <div class="b">
+        <span class="hint" id="p-status"></span>
+        <span class="ttl" id="p-title"></span>
+        <span class="hint" id="p-time"></span>
+        <div id="p-tags"></div>
+      </div>
+    </div>
+  </aside>
+</div>
+
+<div class="bar" id="bar" hidden>
+  <label class="inline"><input type="checkbox" id="f-an"> Ẩn phim khỏi web</label>
+  <span class="inline"><span class="status" id="status"></span><button class="btn primary" id="save" type="button">Lưu</button></span>
+</div>
+
+<dialog id="settings">
+  <h2>Cài đặt</h2>
+  <h3>1. Tự cập nhật web (GitHub token)</h3>
+  <p class="hint" id="s-github"></p>
+  <p class="hint">Tạo token tại github.com/settings/personal-access-tokens: Fine-grained, chỉ repo <b>a4vf-site</b>, quyền <b>Actions: Read and write</b>. Token chỉ được lưu trong dự án Apps Script này.</p>
+  <div class="inline"><input type="password" id="s-token" placeholder="github_pat_…" autocomplete="off"><button class="btn" id="s-token-save">Lưu token</button></div>
+  <p class="hint"><button class="btn small" id="s-dispatch">Cập nhật web ngay</button> <span id="s-last"></span></p>
+
+  <h3>2. Sửa nhanh (web đổi sau vài giây)</h3>
+  <p class="hint" id="s-key"></p>
+  <div class="inline"><button class="btn" id="s-key-new">Tạo khoá mới</button><button class="btn" id="s-key-test">Kiểm tra</button></div>
+  <div id="s-key-box" hidden style="margin-top:.6rem">
+    <p class="hint warn-text">Khoá chỉ hiện một lần. Dán vào GitHub: repo a4vf-site → Settings → Secrets and variables → Actions → New repository secret, tên <b>QUAN_TRI_KEY</b>. Sau đó chờ web build lại (hoặc bấm "Cập nhật web ngay") rồi bấm Kiểm tra.</p>
+    <div class="inline"><input type="text" id="s-key-value" readonly><button class="btn" id="s-key-copy">Chép</button></div>
+  </div>
+  <p class="status" id="s-status"></p>
+  <div style="text-align:right;margin-top:1rem"><button class="btn" id="s-close">Đóng</button></div>
+</dialog>
+
+<script src="https://a4vf.net/data.js"></script>
+<script>
+(function () {
+  'use strict';
+  const $ = (id) => document.getElementById(id);
+  const FIELDS = ['nen_tang', 'link_xem', 'ngon_ngu', 'gio_tap1_vn', 'long_tieng', 'free', 'het_ban_quyen', 'lech_tap', 'link_cac_tap'];
+  const SEASON_VI = { winter: 'Đông', spring: 'Xuân', summer: 'Hạ', fall: 'Thu' };
+  const YES = /^(x|1|y|yes|true|co|có|v|✓|✔)$/i;
+  const run = (name, ...args) => new Promise((resolve, reject) => {
+    google.script.run.withSuccessHandler(resolve).withFailureHandler(reject)[name](...args);
+  });
+
+  /* global SHOWS */
+  const shows = (typeof SHOWS !== 'undefined' ? SHOWS : []).slice().sort((a, b) => (b.v || 0) - (a.v || 0));
+  const byId = new Map(shows.map((s) => [s.id, s]));
+  let sheetIds = new Set();
+  let filter = 'all';
+  let current = null;   // { id, raw, sheet }
+  let dirty = false;
+
+  $('data-note').textContent = shows.length ? `${shows.length} phim từ data.js` : 'Không tải được data.js';
+  const platformNames = [...new Set(shows.flatMap((s) => (s.ps || []).map((p) => p.n)))].sort();
+  $('platforms').innerHTML = platformNames.map((n) => `<option value="${esc(n)}">`).join('');
+
+  function esc(text) {
+    return String(text == null ? '' : text).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  }
+  const seasonName = (key) => { const [f, y] = String(key || '').split('-'); return SEASON_VI[f] ? `${SEASON_VI[f]} ${y}` : ''; };
+  const norm = (text) => String(text || '').normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/đ/gi, 'd').toLowerCase();
+  const toVn = (iso) => {
+    if (!iso) return '';
+    const d = new Date(Date.parse(iso) + 7 * 3600e3);
+    const q = (n) => String(n).padStart(2, '0');
+    return `${d.getUTCFullYear()}-${q(d.getUTCMonth() + 1)}-${q(d.getUTCDate())} ${q(d.getUTCHours())}:${q(d.getUTCMinutes())}`;
+  };
+  const vnMs = (text) => {
+    let m = /^(\d{4})-(\d{1,2})-(\d{1,2})[ T](\d{1,2}):(\d{2})/.exec(String(text || '').trim());
+    if (m) return Date.UTC(+m[1], m[2] - 1, +m[3], m[4] - 7, +m[5]);
+    m = /^(\d{1,2})\/(\d{1,2})\/(\d{4})[ T](\d{1,2}):(\d{2})/.exec(String(text || '').trim());
+    return m ? Date.UTC(+m[3], m[2] - 1, +m[1], m[4] - 7, +m[5]) : NaN;
+  };
+
+  // ---------- Danh sách ----------
+  function renderList() {
+    const q = norm($('q').value.trim());
+    const list = shows.filter((s) => {
+      if (filter === 'nosheet' && sheetIds.has(s.id)) return false;
+      if (filter === 'sheet' && !sheetIds.has(s.id)) return false;
+      if (!q) return true;
+      return String(s.id) === q || norm([s.t, s.alt, s.en].join(' ')).includes(q);
+    });
+    $('count').textContent = `${list.length} phim${list.length > 200 ? ' (hiện 200 phim đầu)' : ''}`;
+    $('list').innerHTML = list.slice(0, 200).map((s) => `
+      <button class="item" role="listitem" data-id="${s.id}" aria-current="${current && current.id === s.id}">
+        <img src="${esc(s.img || '')}" alt="" loading="lazy">
+        <span><span class="t">${esc(s.t)}</span><span class="s">${s.id} · ${esc(seasonName(s.s))}${sheetIds.has(s.id) ? '' : ' · chưa có Sheet'}</span></span>
+      </button>`).join('');
+  }
+  $('q').addEventListener('input', renderList);
+  $('q').addEventListener('keydown', (e) => {
+    if (e.key === 'Enter' && /^\d{1,9}$/.test($('q').value.trim())) openShow(Number($('q').value.trim()));
+  });
+  document.querySelectorAll('[data-filter]').forEach((chip) => chip.addEventListener('click', () => {
+    filter = chip.dataset.filter;
+    document.querySelectorAll('[data-filter]').forEach((c) => c.setAttribute('aria-pressed', String(c === chip)));
+    renderList();
+  }));
+  $('list').addEventListener('click', (e) => {
+    const item = e.target.closest('[data-id]');
+    if (item) openShow(Number(item.dataset.id));
+  });
+
+  // ---------- Form ----------
+  function rowHtml(row, index) {
+    const v = (f) => esc(row[f] || '');
+    const checked = (f) => (YES.test(String(row[f] || '').trim()) ? 'checked' : '');
+    return `
+      <div class="row${row.row ? '' : ' new'}" data-index="${index}" data-row="${row.row || ''}">
+        <label class="f">Nền tảng<input type="text" data-f="nen_tang" list="platforms" value="${v('nen_tang')}" required></label>
+        <label class="f">Giờ tập 1 (giờ VN)<input type="text" data-f="gio_tap1_vn" value="${v('gio_tap1_vn')}" placeholder="2027-01-12 22:00"></label>
+        <label class="f">Ngôn ngữ<input type="text" data-f="ngon_ngu" list="languages" value="${v('ngon_ngu')}" placeholder="Vietsub"></label>
+        <div class="toggles">
+          <label><input type="checkbox" data-f="free" ${checked('free')}>Free</label>
+          <label><input type="checkbox" data-f="long_tieng" ${checked('long_tieng')}>Lồng tiếng</label>
+          <label><input type="checkbox" data-f="het_ban_quyen" ${checked('het_ban_quyen')}>Hết BQ</label>
+          ${row.row ? '' : '<button type="button" class="btn small" data-remove>Bỏ</button>'}
+        </div>
+        <details${row.link_cac_tap || row.lech_tap ? ' open' : ''}>
+          <summary>Link xem, lệch tập, link từng tập${row.row ? ` · dòng ${row.row} trong Sheet` : ' · dòng mới, tạo khi lưu'}</summary>
+          <div class="more">
+            <label class="f">Link xem<input type="text" data-f="link_xem" value="${v('link_xem')}" placeholder="https://"></label>
+            <label class="f">Lệch tập<input type="text" data-f="lech_tap" value="${v('lech_tap')}" placeholder="0"></label>
+            <label class="f wide">Link từng tập (mỗi dòng: số tập|link)<textarea data-f="link_cac_tap" rows="3" placeholder="1|https://...">${v('link_cac_tap')}</textarea></label>
+          </div>
+        </details>
+      </div>`;
+  }
+
+  function readRows() {
+    return [...$('rows').querySelectorAll('.row')].map((el) => {
+      const row = { row: Number(el.dataset.row) || 0 };
+      FIELDS.forEach((f) => {
+        const input = el.querySelector(`[data-f="${f}"]`);
+        row[f] = input.type === 'checkbox' ? (input.checked ? 'x' : '') : input.value.trim();
+      });
+      return row;
+    });
+  }
+
+  async function openShow(id) {
+    if (dirty && !window.confirm('Phim đang sửa chưa lưu. Bỏ các thay đổi?')) return;
+    const raw = byId.get(id) || null;
+    setStatus('Đang tải dữ liệu từ Sheet…');
+    $('empty').hidden = true;
+    let sheet;
+    try {
+      sheet = await run('layPhim', id);
+    } catch (err) {
+      setStatus(err.message, 'bad');
+      return;
+    }
+    current = { id, raw, sheet };
+    dirty = false;
+    // Phim chưa có trong Sheet: điền sẵn nền tảng thật từ data.js (lấy từ AniList).
+    const rows = sheet.rows.length ? sheet.rows : (raw && raw.ps || []).map((p) => ({
+      nen_tang: p.n, link_xem: p.u === '#' ? '' : p.u, ngon_ngu: p.lang, gio_tap1_vn: toVn(p.first),
+      long_tieng: p.dub ? 'x' : '', free: p.free ? 'x' : '',
+    }));
+    if (!rows.length) rows.push({ nen_tang: '', ngon_ngu: 'Vietsub' });
+
+    $('f-title').textContent = sheet.ten_viet || (raw ? raw.t : `Phim ${id}`);
+    $('f-meta').innerHTML = `AniList ${id}${raw ? ' · ' + esc(seasonName(raw.s)) + ' · ' + esc(raw.alt || '') : ''}` +
+      (sheet.rows.length ? ` · ${sheet.rows.length} dòng trong Sheet` : ' · <span class="warn-text">chưa có trong Sheet, sẽ tạo dòng khi lưu</span>');
+    $('f-link').href = `https://a4vf.net/phim/${id}`;
+    $('f-ten').value = sheet.ten_viet;
+    $('f-ten-hint').textContent = raw ? `Để trống thì web dùng tên AniList: ${raw.en || raw.alt || raw.t}` : '';
+    $('f-mota').value = sheet.mo_ta;
+    $('f-mota-hint').textContent = '';
+    $('f-an').checked = sheet.an;
+    $('rows').innerHTML = rows.map(rowHtml).join('');
+    $('form').hidden = false;
+    $('bar').hidden = false;
+    $('preview').hidden = false;
+    setStatus('');
+    renderList();
+    renderPreview();
+    if (!sheet.mo_ta && raw && raw.s) {
+      run('layMoTaWeb', raw.s, id).then((text) => {
+        if (current && current.id === id && text) $('f-mota-hint').textContent = `Để trống thì web giữ nội dung đang hiện: ${text.slice(0, 220)}${text.length > 220 ? '…' : ''}`;
+      }).catch(() => {});
+    }
+  }
+
+  $('add-row').addEventListener('click', () => {
+    const rows = readRows();
+    rows.push({ nen_tang: '', ngon_ngu: 'Vietsub' });
+    $('rows').innerHTML = rows.map(rowHtml).join('');
+    dirty = true;
+    renderPreview();
+    $('rows').lastElementChild.querySelector('[data-f="nen_tang"]').focus();
+  });
+  $('rows').addEventListener('click', (e) => {
+    if (!e.target.closest('[data-remove]')) return;
+    e.target.closest('.row').remove();
+    dirty = true;
+    renderPreview();
+  });
+  $('form').addEventListener('input', () => { dirty = true; renderPreview(); });
+  $('form').addEventListener('submit', (e) => e.preventDefault());
+  $('f-an').addEventListener('change', () => { dirty = true; renderPreview(); });
+
+  function renderPreview() {
+    if (!current) return;
+    const raw = current.raw;
+    const rows = readRows().filter((r) => r.nen_tang && !r.het_ban_quyen);
+    const main = rows[0];
+    $('p-img').src = raw && raw.img ? raw.img : '';
+    $('p-title').textContent = $('f-ten').value.trim() || (raw ? raw.t : '');
+    const first = main ? vnMs(main.gio_tap1_vn) : NaN;
+    const now = Date.now();
+    $('p-status').textContent = $('f-an').checked ? 'Đang ẩn khỏi web' : !rows.length ? 'Chưa có nơi xem' : !Number.isNaN(first) && first > now ? 'Sắp chiếu' : 'Đang chiếu / đã chiếu';
+    $('p-time').textContent = Number.isNaN(first) ? '' : 'Tập 1: ' + new Date(first).toLocaleString('vi-VN', { timeZone: 'Asia/Ho_Chi_Minh', weekday: 'short', hour: '2-digit', minute: '2-digit', day: '2-digit', month: '2-digit' });
+    const tags = [];
+    rows.forEach((r) => {
+      tags.push(`<span class="tag blue">${esc(r.ngon_ngu || 'Vietsub')}</span>`);
+      if (r.long_tieng) tags.push('<span class="tag">Lồng tiếng</span>');
+      if (r.free) tags.push('<span class="tag">Free</span>');
+      tags.push(`<span class="tag">${esc(r.nen_tang)}</span>`);
+    });
+    $('p-tags').innerHTML = [...new Set(tags)].join('');
+  }
+
+  // ---------- Lưu ----------
+  function setStatus(text, kind) {
+    $('status').textContent = text;
+    $('status').className = 'status' + (kind ? ' ' + kind : '');
+  }
+
+  $('save').addEventListener('click', async () => {
+    if (!current) return;
+    const rows = readRows();
+    const missing = rows.findIndex((r) => !r.nen_tang);
+    if (missing >= 0) { setStatus(`Hàng ${missing + 1} chưa có tên nền tảng.`, 'bad'); return; }
+    const badTime = rows.find((r) => r.gio_tap1_vn && Number.isNaN(vnMs(r.gio_tap1_vn)));
+    if (badTime) { setStatus(`Giờ tập 1 "${badTime.gio_tap1_vn}" cần dạng 2027-01-12 22:00.`, 'bad'); return; }
+    $('save').disabled = true;
+    setStatus('Đang lưu…');
+    try {
+      const result = await run('luuPhim', current.id, { ten_viet: $('f-ten').value, mo_ta: $('f-mota').value, an: $('f-an').checked, rows });
+      dirty = false;
+      const parts = ['Đã lưu vào Sheet.'];
+      if (result.quick === 'ok') parts.push('Web đổi sau vài giây.');
+      else if (result.quick === 'chua-cai-dat') parts.push('Chưa bật sửa nhanh (Cài đặt).');
+      else parts.push(`Sửa nhanh lỗi (${result.quick.replace('loi:', '')}).`);
+      if (result.capNhat === 'da-hen') parts.push('Google cập nhật sau ~20 phút.');
+      else parts.push('Chưa có GitHub token, web chỉ cập nhật theo lịch 6 tiếng.');
+      setStatus(parts.join(' '), result.quick === 'ok' ? 'ok' : 'warn');
+      sheetIds.add(current.id);
+      const id = current.id;
+      dirty = false;
+      await openShow(id); // nạp lại để có số dòng mới trong Sheet
+      setStatus(parts.join(' '), result.quick === 'ok' ? 'ok' : 'warn');
+    } catch (err) {
+      setStatus(err.message, 'bad');
+    } finally {
+      $('save').disabled = false;
+    }
+  });
+  window.addEventListener('beforeunload', (e) => { if (dirty) { e.preventDefault(); e.returnValue = ''; } });
+
+  // ---------- Cài đặt ----------
+  function sStatus(text, kind) { $('s-status').textContent = text; $('s-status').className = 'status' + (kind ? ' ' + kind : ''); }
+  async function loadSettings() {
+    const s = await run('layCaiDat');
+    $('s-github').textContent = s.github ? 'Đã có token: lưu xong là web tự cập nhật.' : 'Chưa có token: web chỉ cập nhật theo lịch 6 tiếng một lần.';
+    $('s-key').textContent = s.khoa ? 'Đã tạo khoá. Bấm Kiểm tra để xem host đã nhận khoá chưa.' : 'Chưa có khoá sửa nhanh.';
+    $('s-last').textContent = s.henCapNhat ? 'Đang hẹn cập nhật trong vài phút tới.' : s.lanCapNhat ? `Lần gửi gần nhất: ${new Date(s.lanCapNhat.at).toLocaleString('vi-VN')} (${s.lanCapNhat.ok ? 'thành công' : 'lỗi ' + s.lanCapNhat.code})` : '';
+  }
+  $('open-settings').addEventListener('click', () => { sStatus(''); $('s-key-box').hidden = true; $('settings').showModal(); loadSettings().catch((e) => sStatus(e.message, 'bad')); });
+  $('s-close').addEventListener('click', () => $('settings').close());
+  $('s-token-save').addEventListener('click', async () => {
+    sStatus('Đang thử token…');
+    try { await run('luuGithubToken', $('s-token').value); $('s-token').value = ''; sStatus('Đã lưu token.', 'ok'); loadSettings(); }
+    catch (e) { sStatus(e.message, 'bad'); }
+  });
+  $('s-dispatch').addEventListener('click', async () => {
+    sStatus('Đang gửi…');
+    try { await run('guiCapNhatGithub'); sStatus('Đã gửi. Web cập nhật sau khoảng 20 phút.', 'ok'); loadSettings(); }
+    catch (e) { sStatus(e.message, 'bad'); }
+  });
+  $('s-key-new').addEventListener('click', async () => {
+    if (!window.confirm('Tạo khoá mới? Khoá cũ (nếu có) sẽ hết tác dụng cho tới khi bạn cập nhật secret trên GitHub.')) return;
+    try { $('s-key-value').value = await run('taoKhoaSuaNhanh'); $('s-key-box').hidden = false; sStatus(''); loadSettings(); }
+    catch (e) { sStatus(e.message, 'bad'); }
+  });
+  $('s-key-copy').addEventListener('click', () => {
+    $('s-key-value').select();
+    try { navigator.clipboard.writeText($('s-key-value').value).then(() => sStatus('Đã chép khoá.', 'ok'), () => document.execCommand('copy')); }
+    catch (e) { document.execCommand('copy'); }
+  });
+  $('s-key-test').addEventListener('click', async () => {
+    sStatus('Đang kiểm tra…');
+    try {
+      const r = await run('kiemTraSuaNhanh');
+      if (r === 'ok') sStatus('Host đã nhận khoá. Sửa nhanh đang hoạt động.', 'ok');
+      else if (r === 'chua-cai-dat') sStatus('Chưa tạo khoá.', 'warn');
+      else if (r.indexOf('chua-co-khoa') >= 0) sStatus('Host chưa có khoá: kiểm tra secret QUAN_TRI_KEY rồi chờ web build lại.', 'warn');
+      else if (r.indexOf('sai-chu-ky') >= 0) sStatus('Khoá trên host khác khoá ở đây: dán lại secret QUAN_TRI_KEY rồi build lại.', 'bad');
+      else sStatus('Lỗi: ' + r, 'bad');
+    } catch (e) { sStatus(e.message, 'bad'); }
+  });
+
+  // ---------- Khởi động ----------
+  renderList();
+  run('layIdTrongSheet').then((ids) => { sheetIds = new Set(ids); renderList(); }).catch((e) => setStatus(e.message, 'bad'));
+})();
+</script>
+</body>
+</html>
