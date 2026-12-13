@@ -32,6 +32,8 @@ jobs:
           node-version: 20
       - run: npm i --no-save playwright && npx playwright install --with-deps chromium
       - run: node scripts/build.mjs
+        env:
+          QUAN_TRI_KEY: ${{ secrets.QUAN_TRI_KEY }}
       - name: Giữ sitemap cũ để biết trang nào đổi
         run: curl -fsSL --max-time 30 --retry 2 --retry-delay 5 https://a4vf.net/sitemap.xml -o old-sitemap.xml || touch old-sitemap.xml
       - name: Lấy manifest đang chạy để biết file nào đổi
