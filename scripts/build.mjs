@@ -19,7 +19,7 @@ const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const dist = join(root, "dist");
 const PORT = Number(process.env.BUILD_PORT) || 8199;
 const ORIGIN = `http://localhost:${PORT}`;
-const STATIC_FILES = ["robots.txt", "favicon.ico", "og-image.png", "icon-192.png", "icon-512.png", "icon-maskable-512.png", "apple-touch-icon.png", "manifest.webmanifest", "poster.php", "tap-moi.php"];
+const STATIC_FILES = ["robots.txt", "favicon.ico", "og-image.png", "icon-192.png", "icon-512.png", "icon-maskable-512.png", "apple-touch-icon.png", "manifest.webmanifest", "poster.php", "tap-moi.php", "sua-nhanh.php"];
 /** Số mùa gần nhất tính cả mùa hiện tại giữ trong data.js. Phim cũ hơn vào kho tra cứu. */
 const RECENT_SEASONS = 4;
 const now = Date.now();
@@ -43,8 +43,8 @@ const MIN_INDEXED_WORKS = 3;
 async function loadCatalog() {
   const context = {};
   vm.createContext(context);
-  vm.runInContext(`${await readFile(join(root, "data.js"), "utf8")};this.seasons=SEASONS;this.shows=SHOWS;`, context);
-  return { ...normalizeCatalog(context.seasons, context.shows), rawSeasons: context.seasons, rawShows: context.shows };
+  vm.runInContext(`${await readFile(join(root, "data.js"), "utf8")};this.seasons=SEASONS;this.shows=SHOWS;this.dataTime=typeof DATA_TIME==="number"?DATA_TIME:0;`, context);
+  return { ...normalizeCatalog(context.seasons, context.shows), rawSeasons: context.seasons, rawShows: context.shows, dataTime: context.dataTime };
 }
 
 const SEASON_FAMILIES = ["winter", "spring", "summer", "fall"];
@@ -54,7 +54,7 @@ const seasonIndex = (key) => {
 };
 
 /** data.js chỉ giữ mùa gần đây và phim còn đang chiếu; phim cũ tách thành chỉ mục và từng file theo mùa. */
-async function writeData({ rawSeasons, rawShows, shows }) {
+async function writeData({ rawSeasons, rawShows, shows, dataTime }) {
   const date = new Date(now);
   const cutoff = date.getUTCFullYear() * 4 + Math.floor(date.getUTCMonth() / 3) - RECENT_SEASONS + 1;
   const isRecent = (raw, index) => seasonIndex(raw.s) >= cutoff || airingOf(shows[index], now).status !== "done";
@@ -63,7 +63,7 @@ async function writeData({ rawSeasons, rawShows, shows }) {
 
   // Mô tả chỉ trang phim mới cần, nên tách khỏi data.js. md đánh dấu phim có mô tả ở file riêng.
   const light = recent.map(({ d, ...raw }) => (d ? { ...raw, md: 1 } : raw));
-  await writeFile(join(dist, "data.js"), `/* Tạo tự động. */\nconst SEASONS=${JSON.stringify(rawSeasons)};\nconst SHOWS=${JSON.stringify(light)};\n`);
+  await writeFile(join(dist, "data.js"), `/* Tạo tự động. */\nconst DATA_TIME=${dataTime};\nconst SEASONS=${JSON.stringify(rawSeasons)};\nconst SHOWS=${JSON.stringify(light)};\n`);
   await writeFile(join(dist, "kho.json"), JSON.stringify(older.map((raw) => ({
     id: raw.id, s: raw.s, t: raw.t, ...(raw.en ? { en: raw.en } : {}), alt: raw.alt, ...(raw.img ? { img: raw.img } : {}), g: raw.g,
     p: [...new Set(raw.ps.filter((platform) => !/eng/i.test(platform.lang)).map((platform) => platform.n))],
@@ -266,6 +266,16 @@ async function capture(paths) {
   return pages;
 }
 
+/** Khoá bí mật của sua-nhanh.php lấy từ secret QUAN_TRI_KEY, không bao giờ nằm trong repo. Thiếu khoá thì bỏ qua. */
+async function writeQuickEditKey() {
+  const key = process.env.QUAN_TRI_KEY ?? "";
+  if (!/^[A-Za-z0-9_-]{32,128}$/.test(key)) {
+    if (key) console.warn("QUAN_TRI_KEY sai định dạng (cần 32–128 ký tự chữ, số, - hoặc _), chưa bật sửa nhanh.");
+    return;
+  }
+  await writeFile(join(dist, "sua-nhanh-khoa.php"), `<?php return '${key}';\n`);
+}
+
 /** Ảnh xem trước khi chia sẻ link, chụp từ scripts/anh-chia-se.html. Lỗi thì dùng ảnh cũ để link vẫn có ảnh. */
 const SHARE_IMAGE = "og-vi-chan.png";
 async function renderShareImage() {
@@ -301,6 +311,7 @@ async function main() {
   await cp(join(root, "js/theme-init.js"), join(dist, "js/theme-init.js"));
   await Promise.all(STATIC_FILES.map((file) => cp(join(root, file), join(dist, file))));
   await renderShareImage();
+  await writeQuickEditKey();
   // Khi đã dựng bản tĩnh, data.js nằm ngay trên website nên không cần đọc từ GitHub Pages nữa.
   const config = await readFile(join(dist, assets, "js/config.js"), "utf8");
   await writeFile(join(dist, assets, "js/config.js"), config.replace(/REMOTE_DATA_URL = '[^']*'/, "REMOTE_DATA_URL = ''"));
