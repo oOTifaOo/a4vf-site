@@ -375,6 +375,7 @@ async function main() {
   });
   shows.sort((a, b) => a.id - b.id);
   const out = "/* Tạo tự động bởi scripts/update.mjs. Không sửa tay. */\n" +
+    "const DATA_TIME=" + Date.now() + ";\n" + // lớp sửa nhanh (js/domain/quick-edits.js) bỏ các chỉnh sửa cũ hơn mốc này
     "const SEASONS=" + JSON.stringify(seasons) + ";\n" +
     "const SHOWS=[\n" + shows.map((s) => JSON.stringify(s)).join(",\n") + "\n];\n";
   await writeFile(new URL("../data.js", import.meta.url), out);
