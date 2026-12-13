@@ -79,6 +79,10 @@ async function loadPopsEpisodes() {
 }
 const popsEpisodes = await loadPopsEpisodes();
 
+// Mô tả tiếng Việt cho phim chưa có dòng trong Sheet (phim tự thêm từ AniList): data/mo-ta-viet.json, dạng { "anilist_id": "nội dung" }.
+// Thứ tự ưu tiên: cột mo_ta trong Sheet, rồi file này, cuối cùng mới tới mô tả tiếng Anh của AniList.
+const vietSynopses = JSON.parse(await readFile(new URL("../data/mo-ta-viet.json", import.meta.url), "utf8"));
+
 // AniList chưa có tổng số tập: lấy theo tập cao nhất đã có link, nếu ít link thì theo tập AniList đã chiếu.
 function unknownEpisodeCount(m, ps) {
   const linked = Math.max(0, ...ps.flatMap((p) => Object.keys(p.e || {}).map(Number)));
@@ -306,7 +310,7 @@ async function main() {
     const aniFirst = firstAirMs(m);
     // Tên và mô tả lấy từ dòng đầu tiên có điền, vì dòng chính có thể để trống.
     const title = rows.find((row) => row.ten_viet)?.ten_viet;
-    const description = rows.find((row) => row.mo_ta)?.mo_ta || synopsis(m);
+    const description = rows.find((row) => row.mo_ta)?.mo_ta || vietSynopses[m.id] || synopsis(m);
     const ps = rows.map((row) => {
       const gt = vnMs(row.gio_tap1_vn);
       if (row.gio_tap1_vn && gt === null) console.warn(`Phim ${m.id}: gio_tap1_vn "${row.gio_tap1_vn}" sai định dạng, dùng giờ AniList. Cần dạng 2026-10-04 21:30`);
