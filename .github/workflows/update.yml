@@ -1,12 +1,17 @@
 name: Cập nhật lịch chiếu
 on:
   schedule:
-    - cron: "0 */6 * * *"
+    # Tránh phút 0 vì GitHub hay trễ hoặc bỏ lượt chạy đầu giờ. Giờ trong cron là UTC.
+    # 17:07 UTC là 00:07 Việt Nam, để mục "Hôm nay" sang ngày mới sớm nhất có thể.
+    - cron: "7 2-23/3 * * *"
+    - cron: "37 17 * * *" # dự phòng khi lượt 00:07 bị bỏ
   workflow_dispatch:
   push:
     paths: ["data/links.csv"]
 permissions:
   contents: write
+concurrency:
+  group: cap-nhat-lich
 env:
   SHEET_CSV_URL: "https://docs.google.com/spreadsheets/d/e/2PACX-1vTKVrve7xXoM1txNQNzCd50WcMJX7O4D8PgOSJLqOhG9Dz5ZbctGEVQ7no_y4Pz0oZBVA_ERu4ZDvi_/pub?gid=76589246&single=true&output=csv"
 jobs:
