@@ -12,7 +12,8 @@ const withBrand = (title) => `${title} | ${SITE_NAME}`;
 const absolute = (path) => `${SITE_URL}${path}`;
 
 export const homeSeo = () => ({
-  title: withBrand('Lịch chiếu anime Vietsub bản quyền hôm nay'),
+  // Từ khoá chính đứng đầu. Không kèm tên web vì Google đã hiện tên web phía trên tiêu đề.
+  title: 'Anime Vietsub bản quyền: lịch chiếu hôm nay, xem ở đâu',
   description: SITE_DESCRIPTION,
   path: PATHS.home,
 });
