@@ -42,6 +42,7 @@ Mỗi nền tảng là **một dòng** trong Sheet, lặp lại cùng `anilist_i
 ## Đường dẫn và SEO
 - `js/lib/paths.js` quy định đường dẫn, `js/domain/seo.js` quy định tiêu đề, mô tả và dữ liệu có cấu trúc của từng trang.
 - Thêm đường dẫn mới thì sửa cả `deploy/them-vao-htaccess.txt` và `appRoute` trong `scripts/serve.mjs`.
+- Đổi tên phim thì đường dẫn đổi theo. `doi-ten.php` chuyển 301 mọi link tên cũ sang tên hiện tại, và `scripts/stale-pages.mjs` xóa trang tên cũ trên host sau mỗi lần deploy.
 - `scripts/update.mjs` tạo `sitemap.xml`. Chỉ phim có bản tiếng Việt mới vào sitemap, phim chỉ có Engsub để noindex (xem `hasVietnameseRelease`).
 
 ## Kho toàn bộ anime của AniList
