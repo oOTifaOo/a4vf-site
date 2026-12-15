@@ -22,4 +22,13 @@ run_group() {
 run_one upload/folders.lftp || exit 1
 run_group upload/assets-*.lftp || exit 1
 run_group upload/html-*.lftp || exit 1
-run_one upload/manifest.lftp
+run_one upload/manifest.lftp || exit 1
+
+# Dọn trang phim thừa sau khi trang mới đã lên đủ. Dọn lỗi thì lần dựng sau dọn tiếp, không coi là deploy hỏng.
+clean_stale_pages() {
+  echo "cls -1 public_html/phim" > upload/list.lftp
+  run_one upload/list.lftp > upload/on-host.txt || return 1
+  node scripts/stale-pages.mjs < upload/on-host.txt || return 1
+  [ ! -e upload/stale.lftp ] || run_one upload/stale.lftp
+}
+clean_stale_pages || echo "::warning::Chưa dọn được trang phim thừa trên host."
