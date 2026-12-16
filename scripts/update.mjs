@@ -83,6 +83,11 @@ const popsEpisodes = await loadPopsEpisodes();
 // Thứ tự ưu tiên: cột mo_ta trong Sheet, rồi file này, cuối cùng mới tới mô tả tiếng Anh của AniList.
 const vietSynopses = JSON.parse(await readFile(new URL("../data/mo-ta-viet.json", import.meta.url), "utf8"));
 
+// Số tập tạm cho phim AniList chưa có tổng số tập. Khi AniList có số thật thì tự dùng số đó.
+const TEMP_EPISODES = {
+  178868: 24, // Magic Knight Rayearth: chiếu liền hai mùa từ 07/10/2026
+};
+
 // AniList chưa có tổng số tập: lấy theo tập cao nhất đã có link, nếu ít link thì theo tập AniList đã chiếu.
 function unknownEpisodeCount(m, ps) {
   const linked = Math.max(0, ...ps.flatMap((p) => Object.keys(p.e || {}).map(Number)));
@@ -317,7 +322,7 @@ async function main() {
       const first = gt ?? aniFirst; // giờ VN ghi đè giờ AniList, theo từng nền tảng
       if (!first) return null;
       // Link điền tay trong link_cac_tap được ưu tiên hơn link tự tạo
-      const link = cleanUrl(row.link_xem), count = m.episodes || 12;
+      const link = cleanUrl(row.link_xem), count = m.episodes || TEMP_EPISODES[m.id] || 12;
       const episodeText = (/^pops$/i.test(row.nen_tang) && popsEpisodes.get(m.id)) || row.link_cac_tap;
       const manual = alignEpisodes(parseEps(episodeText), count, Number(row.lech_tap) || 0);
       const e = { ...fptEpisodes(link, count), ...netflixEpisodes(link, count), ...manual.links };
@@ -344,7 +349,7 @@ async function main() {
       alt: m.title.romaji,
       ...(m.title.english ? { en: m.title.english } : {}),
       first: ps[0].first,
-      eps: m.episodes || unknownEpisodeCount(m, ps),
+      eps: m.episodes || TEMP_EPISODES[m.id] || unknownEpisodeCount(m, ps),
       ...(m.episodes ? {} : { eu: 1 }), // AniList chưa có tổng số tập
       v: m.popularity || 0,
       g: m.genres || [],
