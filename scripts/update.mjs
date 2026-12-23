@@ -88,10 +88,13 @@ const TEMP_EPISODES = {
   178868: 24, // Magic Knight Rayearth: chiếu liền hai mùa từ 07/10/2026
 };
 
-// AniList chưa có tổng số tập: lấy theo tập cao nhất đã có link, nếu ít link thì theo tập AniList đã chiếu.
+// AniList chưa có tổng số tập: lấy theo tập cao nhất đã có link, nếu ít link thì theo AniList.
+// Tính cả tập sắp chiếu mà AniList đã có lịch, nếu không phim dài hơn 12 tập sẽ bị báo hết phim sau tập 12.
 function unknownEpisodeCount(m, ps) {
   const linked = Math.max(0, ...ps.flatMap((p) => Object.keys(p.e || {}).map(Number)));
-  return linked > 12 ? linked : Math.max(12, linked, (m.nextAiringEpisode?.episode ?? 1) - 1);
+  const upcoming = m.nextAiringEpisode?.episode ?? 0;
+  if (linked > 12) return upcoming === linked + 1 ? upcoming : linked;
+  return Math.max(12, linked, upcoming);
 }
 
 // Playlist đánh số nối tiếp mùa trước: link_cac_tap có "29|..." dù phim chỉ có 10 tập.
