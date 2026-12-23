@@ -13,6 +13,7 @@ import { chromium } from "playwright";
 import { PLATFORM_PAGES, SITE_URL } from "../js/config.js";
 import { normalizeCatalog } from "../js/domain/catalog.js";
 import { airingOf } from "../js/domain/shows.js";
+import { isIndexableShow } from "../js/domain/indexing.js";
 import { hasVietnameseRelease, PATHS, platformPath, seasonPath, showPath } from "../js/lib/paths.js";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
@@ -110,7 +111,8 @@ async function writeManifest() {
   await writeFile(join(dist, "deploy-manifest.json"), JSON.stringify(manifest));
 }
 
-const isIndexable = (show) => hasVietnameseRelease(show.filterLanguages, show.nsfw);
+const isIndexable = (show) => isIndexableShow(show, now);
+const hasVietnamese = (show) => hasVietnameseRelease(show.filterLanguages, show.nsfw);
 
 /** Ngày gần nhất nội dung trang phim đổi thật sự: tập mới nhất đã chiếu. */
 function lastChange(show) {
@@ -121,7 +123,8 @@ function lastChange(show) {
 
 function sitemap({ seasons, shows }, people) {
   const listed = shows.filter(isIndexable);
-  const keys = new Set(listed.map((show) => show.season));
+  // Trang mùa giữ như trước: mùa nào có phim bản tiếng Việt thì vào sitemap.
+  const keys = new Set(shows.filter(hasVietnamese).map((show) => show.season));
   const entries = [
     [PATHS.home, today], [PATHS.search, today], [PATHS.tierList, ""], [PATHS.about, ""], [PATHS.aboutEn, ""],
     ...PLATFORM_PAGES.map((platform) => [platformPath(platform.slug), today]),
