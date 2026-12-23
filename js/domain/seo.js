@@ -1,10 +1,11 @@
 /* Tiêu đề, mô tả và dữ liệu có cấu trúc của từng trang. Không đụng tới DOM. */
 
 import { SITE_DESCRIPTION, SITE_NAME, SITE_URL, WEEKDAYS } from '../config.js';
-import { hasVietnameseRelease, PATHS, platformHeading, platformPath, platformReleaseText, seasonPath, showPath } from '../lib/paths.js';
+import { PATHS, platformHeading, platformPath, platformReleaseText, seasonPath, showPath } from '../lib/paths.js';
 import { truncateWords } from '../lib/text.js';
 import { formatTime, weekdayOf } from '../lib/time.js';
 import { airingOf, englishName, languageKind } from './shows.js';
+import { isIndexableShow } from './indexing.js';
 import { personPath, showCredits } from './people.js';
 
 const MAX_DESCRIPTION = 155;
@@ -222,7 +223,7 @@ export function showSeo(show, season, now = Date.now(), people = new Map()) {
     path,
     image: show.poster,
     type: 'video.tv_show',
-    noindex: !hasVietnameseRelease(show.filterLanguages, show.nsfw),
+    noindex: !isIndexableShow(show, now),
     jsonLd: showJsonLd(show, season, path, people),
   };
 }
