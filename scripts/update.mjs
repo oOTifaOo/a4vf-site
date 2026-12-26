@@ -85,7 +85,8 @@ const vietSynopses = JSON.parse(await readFile(new URL("../data/mo-ta-viet.json"
 
 // Số tập tạm cho phim AniList chưa có tổng số tập. Khi AniList có số thật thì tự dùng số đó.
 const TEMP_EPISODES = {
-  178868: 24, // Magic Knight Rayearth: chiếu liền hai mùa từ 07/10/2026
+  178868: 21, // Magic Knight Rayearth: tập 1-10 từ 07/10/2026, tập 11-21 từ 06/01/2027
+  173334: 2, // Wanpaku! Touken Ranbu: Ani-One Việt Nam chiếu 2 tập gộp
 };
 
 // AniList chưa có tổng số tập: lấy theo tập cao nhất đã có link, nếu ít link thì theo AniList.
