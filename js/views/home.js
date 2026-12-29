@@ -7,13 +7,16 @@ import { WEEKDAYS_SHORT } from '../config.js';
 import { loadArchivedShow } from '../domain/archive.js';
 import { isFollowing } from '../domain/follow.js';
 import { clearProgress, recentProgressIds, selectContinueWatching } from '../domain/progress.js';
-import { episodeNumber, selectScheduleEpisodes, selectTodayEpisodes } from '../domain/shows.js';
+import { episodeNumber, languageKind, selectScheduleEpisodes, selectTodayEpisodes } from '../domain/shows.js';
 import { html, mount } from '../lib/html.js';
-import { showPath } from '../lib/paths.js';
+import { hasVietnameseRelease, seasonPath, showPath } from '../lib/paths.js';
 import { DAY_MS, formatCountdown, formatDayLabel, formatShortDateTime, formatTime, todayStart, toIso, weekdayOf, weekStart } from '../lib/time.js';
 import { clearTooltips } from '../ui/tooltips.js';
 
 const CONTINUE_LIMIT = 12;
+const NEW_SEASON_LIMIT = 12;
+const NEW_SEASON_BEFORE = 21 * DAY_MS;
+const NEW_SEASON_AFTER = 14 * DAY_MS;
 
 const followMark = (show) => (isFollowing(show.id) ? icon('star', 'follow-mark') : '');
 
@@ -36,6 +39,55 @@ function todayCard({ show, time, episode }, now, eager = false) {
       <a class="poster-card__title stretched-link" href="${showPath(show.id, show.title)}" title="${show.title}">${show.title}</a>
       <span class="poster-card__meta">${formatTime(time)} · Tập ${episodeNumber(platform, episode)}/${episodeNumber(platform, show.episodes)}</span>
     </li>`;
+}
+
+/** Giờ tập 1 sớm nhất trên một nền tảng có bản tiếng Việt. */
+function vietnameseFirstAir(show) {
+  const times = show.platforms.filter((platform) => languageKind(platform.language) !== 'en')
+    .map((platform) => Date.parse(platform.firstAiredAt)).filter(Number.isFinite);
+  return times.length ? Math.min(...times) : null;
+}
+
+/**
+ * Phim mới có bản tiếng Việt: tập 1 chiếu trong 21 ngày tới hoặc 14 ngày vừa qua, nhiều người theo dõi nhất trước.
+ * Trang chủ là trang có nhiều khách từ Google nhất, nên dẫn thẳng sang phim mùa mới để người xem và Google cùng thấy sớm.
+ */
+function selectNewSeason(shows, now) {
+  return shows
+    .filter((show) => !show.nsfw && show.format !== 'Movie' && hasVietnameseRelease(show.filterLanguages, show.nsfw))
+    .map((show) => ({ show, first: vietnameseFirstAir(show) }))
+    .filter(({ first }) => first && first > now - NEW_SEASON_AFTER && first < now + NEW_SEASON_BEFORE)
+    .sort((a, b) => b.show.popularity - a.show.popularity)
+    .slice(0, NEW_SEASON_LIMIT);
+}
+
+function newSeasonCard({ show, first }, now) {
+  return html`
+    <li class="poster-card">
+      ${followButton(show)}
+      <span class="poster-card__cover">
+        ${poster(show, 'poster--fill')}
+        ${first > now ? html`<span class="poster-card__badge">Sắp chiếu</span>` : html`<span class="poster-card__badge poster-card__badge--new">Mới</span>`}
+      </span>
+      <a class="poster-card__title stretched-link" href="${showPath(show.id, show.title)}" title="${show.title}">${show.title}</a>
+      <span class="poster-card__meta">Tập 1: ${formatShortDateTime(first)}</span>
+    </li>`;
+}
+
+function newSeasonSection(items, seasons, now) {
+  if (!items.length) return '';
+  const counts = new Map();
+  items.forEach(({ show }) => counts.set(show.season, (counts.get(show.season) ?? 0) + 1));
+  const key = [...counts].sort((a, b) => b[1] - a[1])[0][0];
+  const name = seasons.find((season) => season.key === key)?.name ?? 'mùa mới';
+  return html`
+    <section aria-labelledby="new-season-title">
+      <header class="section-header">
+        <h2 id="new-season-title">Anime mới có Vietsub</h2>
+        <a class="section-header__note" href="${seasonPath(key)}">Cả ${name.replace(/^Anime /, "")}</a>
+      </header>
+      <ul class="episode-strip list-unstyled">${items.map((item) => newSeasonCard(item, now))}</ul>
+    </section>`;
 }
 
 function continueCard({ show, platform, next, nextTime, available, isNew }) {
@@ -127,6 +179,7 @@ export function mountHome(root, { catalog, state }) {
       </header>
       <div id="today-list"></div>
     </section>
+    <div id="new-season"></div>
     <section aria-labelledby="week-title">
       <header class="section-header">
         <h2 id="week-title">Lịch theo ngày</h2>
@@ -138,6 +191,7 @@ export function mountHome(root, { catalog, state }) {
 
   const todayNote = root.querySelector('#today-note');
   const todayList = root.querySelector('#today-list');
+  const newSeason = root.querySelector('#new-season');
   const weekTabs = root.querySelector('#week-tabs');
   const weekList = root.querySelector('#week-list');
   const continueSection = root.querySelector('#continue-section');
@@ -168,6 +222,7 @@ export function mountHome(root, { catalog, state }) {
     mount(todayList, episodes.length
       ? html`<ul class="episode-strip list-unstyled">${episodes.map((entry, index) => todayCard(entry, time, index < 3))}</ul>`
       : emptyState('event_busy', 'Hôm nay chưa có phim nào lên sóng.'));
+    mount(newSeason, newSeasonSection(selectNewSeason(catalog.shows, time), catalog.seasons, time));
     mount(weekTabs, dayTabs(days, selectedDay, today));
     mount(weekList, dayPanel(selectedDay, entries));
     // Thanh ngày cuộn ngang trên điện thoại: đưa ngày đang chọn vào giữa (chỉ cuộn ngang, không kéo trang).

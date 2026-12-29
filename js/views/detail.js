@@ -415,6 +415,7 @@ function overviewFacts(show, season, translator = null) {
       <dl class="fact-list">
         ${english ? fact('language', 'Tên tiếng Anh', english) : ''}
         ${fact('translate', 'Tên Romaji', show.altTitle)}
+        ${show.aliases.length ? fact('translate', 'Tên gọi khác', show.aliases.join(', ')) : ''}
         ${fact('format_list_numbered', 'Số tập', show.episodes)}
         ${fact('date_range', 'Mùa chiếu', season ? html`<a href="${seasonPath(season.key)}">${season.name}</a>` : '')}
         ${fact('verified', 'Bản quyền', platformNames)}
