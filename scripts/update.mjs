@@ -320,6 +320,8 @@ async function main() {
     // Tên và mô tả lấy từ dòng đầu tiên có điền, vì dòng chính có thể để trống.
     const title = rows.find((row) => row.ten_viet)?.ten_viet;
     const description = rows.find((row) => row.mo_ta)?.mo_ta || vietSynopses[m.id] || synopsis(m);
+    // ten_khac: tên người xem hay gõ khi tìm (mùa 3, ss3, tên Anh khác...), cách nhau bằng dấu phẩy.
+    const aliases = String(rows.find((row) => row.ten_khac)?.ten_khac || "").split(/[,;\n]/).map((x) => x.trim()).filter(Boolean);
     const ps = rows.map((row) => {
       const gt = vnMs(row.gio_tap1_vn);
       if (row.gio_tap1_vn && gt === null) console.warn(`Phim ${m.id}: gio_tap1_vn "${row.gio_tap1_vn}" sai định dạng, dùng giờ AniList. Cần dạng 2026-10-04 21:30`);
@@ -352,6 +354,7 @@ async function main() {
       t: title || m.title.english || m.title.romaji,
       alt: m.title.romaji,
       ...(m.title.english ? { en: m.title.english } : {}),
+      ...(aliases.length ? { ak: aliases } : {}),
       first: ps[0].first,
       eps: m.episodes || TEMP_EPISODES[m.id] || unknownEpisodeCount(m, ps),
       ...(m.episodes ? {} : { eu: 1 }), // AniList chưa có tổng số tập
