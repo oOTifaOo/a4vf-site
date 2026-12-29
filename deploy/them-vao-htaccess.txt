@@ -101,6 +101,18 @@ RewriteRule ^2024/06/27/fairy-tail-nhiem-vu-100-nam/?$ /phim/139095-fairy-tail-n
 RewriteRule ^2024/07/16/dai-ma-vuong-manh-nhat-lich-su-chuyen-sinh-thanh-dan-lang-a/?$ /phim/130586-dai-ma-vuong-manh-nhat-lich-su-chuyen-sinh-thanh-dan-lang-a [R=301,L]
 RewriteRule ^2024/07/09/tadaima-okaeri/?$ /phim/169698-tadaima-okaeri [R=301,L]
 RewriteRule ^2025/01/05/du-sao-anh-van-yeu-em/?$ /phim/175409-du-sao-anh-van-yeu-em [R=301,L]
+# Thêm 29/12/2026: link WordPress cũ còn lượt hiển thị trên Google nhưng đang báo 404
+RewriteRule ^2024/07/20/muv-luv-alternative/?$ /phim/112716-muv-luv-alternative [R=301,L]
+RewriteRule ^2025/01/05/du-chi-la-le-tan-cua-hoi-toi-se-solo-bat-ky-con-trum-nao-de-duoc-ve-dung-gio/?$ /phim/167143-i-may-be-a-guild-receptionist-but-i-ll-solo-any-boss-to-clock-out-on-t [R=301,L]
+RewriteRule ^2024/08/01/shikkakumon-no-saikyou-kenja/?$ /phim/129191-hien-gia-manh-nhat-voi-dau-an-yeu-nhat [R=301,L]
+RewriteRule ^2024/07/26/chuyen-sinh-tro-thanh-tieu-thu-doc-ac-chi-toan-flag-huy-diet-trong-otome-game/?$ /phim/104647-chuyen-sinh-tro-thanh-tieu-thu-doc-ac [R=301,L]
+RewriteRule ^2025/01/05/bang-cach-nao-do-toi-bat-dau-song-chung-voi-mot-neet-otaku-kunoichi/?$ /phim/174654-bang-cach-nao-do-toi-bat-dau-song-chung-voi-mot-neet-otaku-kunoichi [R=301,L]
+RewriteRule ^2024/10/05/blue-lock-vs-u-20-japan/?$ /phim/163146-blue-lock-vs-u-20-japan [R=301,L]
+RewriteRule ^2024/07/16/luc-do-toi-da-chuyen-sinh-thanh-slime-oad/?$ /phim/106509-luc-do-toi-da-chuyen-sinh-thanh-slime-oad [R=301,L]
+RewriteRule ^2024/07/27/quan-ca-phe-tho-bloom/?$ /phim/104198-quan-ca-phe-tho-bloom [R=301,L]
+RewriteRule ^2024/07/13/doi-am-nhac-ma-phap-lien-minh-hang-khong-khong-quan/?$ /phim/103118-doi-am-nhac-ma-phap-lien-minh-hang-khong-khong-quan-luminous-witches [R=301,L]
+RewriteRule ^2024/07/06/mob-psycho-100-iii/?$ /phim/140439-mob-psycho-100-iii [R=301,L]
+RewriteRule ^2024/10/05/ma-vuong-2099/?$ /phim/163135-demon-lord-2099 [R=301,L]
 RewriteRule ^subtitle/vietsub/?$ /theo-mua [R=301,L]
 RewriteRule ^lich-chieu/?$ / [R=301,L]
 # /index.html và /phim/x.html về đường dẫn sạch
