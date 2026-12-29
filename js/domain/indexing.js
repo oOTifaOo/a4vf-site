@@ -67,6 +67,32 @@ export const KEEP_INDEXED = new Set([
   459, // Vua Hải Tặc: Đảo Châu Báu
   1475, // Thợ Săn Thành Phố: Cuộc chiến tại khách sạn Bay City
   196012, // MAO
+  // Có khách từ link WordPress cũ chuyển hướng sang (Search Console 28 ngày tới 27/12/2026)
+  180228, // Go For It, Nakamura-kun!!
+  21457, // CLB Mỹ Thuật Này Chắc Chắn Có Vấn Đề!
+  176298, // Tales of Wedding Rings Season 2
+  134252, // Life With an Ordinary Guy Who Reincarnated Into a Total Fantasy Knockout
+  172355, // Thám Tử Loạn Trí (Mùa 2)
+  179965, // Please Put Them On, Takamine-san
+  139825, // Cuộc thập tự chinh cuối cùng của chúng ta hoặc Sự trỗi dậy của thế giới mới Phần 2
+  169698, // TADAIMA, OKAERI
+  130586, // Đại ma vương mạnh nhất lịch sử chuyển sinh thành dân làng A
+  164299, // Tiểu Thư Trùng Sinh Chinh Phục Long Đế Bệ Hạ
+  177104, // Tôi là Thoại thuật sư hỗ trợ cực ác dẫn dắt gia tộc mạnh nhất thế giới
+  114043, // Vua Đầu Bếp Soma Mùa 5
+  170650, // Tôi muốn bỏ chạy khỏi chương trình giáo dục hoàng tử phi
+  182483, // Công Chúa Chiến Binh Và Vua Dã Nhân
+  137312, // Cuộc phản công của nữ cảnh sát trong chiếc bốt nhỏ
+  112716, // Muv-Luv Alternative
+  167143, // I May Be a Guild Receptionist, but I’ll Solo Any Boss to Clock Out on Time
+  129191, // Hiền Giả Mạnh Nhất Với Dấu Ấn Yếu Nhất
+  104647, // Chuyển sinh trở thành tiểu thư độc ác
+  174654, // Bằng Cách Nào Đó Tôi Bắt Đầu Sống Chung Với Một NEET Otaku Kunoichi
+  163146, // Blue Lock VS. U-20 Japan
+  106509, // Lúc đó tôi đã chuyển sinh thành Slime OAD
+  104198, // Quán cà phê thỏ (BLOOM)
+  163135, // DEMON LORD 2099
+  103118, // Đội Âm Nhạc Ma Pháp Liên Minh Hàng Không Không Quân - Luminous Witches
   // Mùa cũ được theo dõi nhiều nhất trên AniList
   16498, // Đại chiến người Khổng Lồ S1
   101922, // Thanh Gươm Diệt Quỷ

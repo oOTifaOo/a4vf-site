@@ -195,7 +195,7 @@ function showJsonLd(show, season, path, people) {
       '@context': 'https://schema.org',
       '@type': isMovie ? 'Movie' : 'TVSeries',
       name: show.title,
-      alternateName: [...new Set([show.altTitle, show.englishTitle].filter(Boolean))],
+      alternateName: [...new Set([show.altTitle, show.englishTitle, ...show.aliases].filter(Boolean))],
       url: absolute(path),
       ...(show.poster ? { image: show.poster } : {}),
       ...(show.synopsis ? { description: truncateWords(show.synopsis, 500) } : {}),
