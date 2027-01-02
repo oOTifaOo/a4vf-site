@@ -3537,6 +3537,27 @@ a.tier-item {
   object-position: bottom;
 }
 
+/* Trang Về website: tiêu đề dài hơn và Vi-chan thay cho logo. */
+.about-hero .about-site__title {
+  font-size: clamp(1.75rem, 5.5vw, 2.875rem);
+}
+
+.about-site__art {
+  min-height: 0;
+  padding-bottom: 0;
+}
+
+.about-site__mascot {
+  width: auto;
+  height: clamp(9rem, 30vw, 15rem);
+}
+
+.about-panel .about-site__note {
+  margin-top: 1rem;
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+
 @media (hover: hover) {
   .about-button:hover {
     transform: translate(-1px, -1px);

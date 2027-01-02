@@ -77,6 +77,20 @@ export const aboutSeo = () => ({
   }],
 });
 
+export const aboutSiteSeo = () => ({
+  title: withBrand('Về website lịch chiếu anime bản quyền'),
+  description: 'Website tổng hợp lịch chiếu và link xem anime bản quyền tại Việt Nam, miễn phí và không chèn quảng cáo. Cách xem phim và nguyên tắc hoạt động.',
+  path: PATHS.aboutSite,
+  jsonLd: [{
+    '@context': 'https://schema.org',
+    '@type': 'AboutPage',
+    url: absolute(PATHS.aboutSite),
+    name: `Về website ${SITE_NAME}`,
+    inLanguage: 'vi',
+    mainEntity: { '@id': `${SITE_URL}/#website` },
+  }],
+});
+
 export const aboutEnSeo = () => ({
   title: withBrand('About us: anime translation team with 20 years of experience'),
   description: 'A4VFamily translates anime from Japanese into Vietnamese, with 20 years of experience and nearly 1,000 projects in translation, dubbing and marketing for licensed anime.',

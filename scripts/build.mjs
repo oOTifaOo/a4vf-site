@@ -126,7 +126,7 @@ function sitemap({ seasons, shows }, people) {
   // Trang mùa giữ như trước: mùa nào có phim bản tiếng Việt thì vào sitemap.
   const keys = new Set(shows.filter(hasVietnamese).map((show) => show.season));
   const entries = [
-    [PATHS.home, today], [PATHS.search, today], [PATHS.tierList, ""], [PATHS.about, ""], [PATHS.aboutEn, ""],
+    [PATHS.home, today], [PATHS.search, today], [PATHS.tierList, ""], [PATHS.about, ""], [PATHS.aboutSite, ""], [PATHS.aboutEn, ""],
     ...PLATFORM_PAGES.map((platform) => [platformPath(platform.slug), today]),
     ...seasons.filter((season) => keys.has(season.key)).map((season) => [seasonPath(season.key), today]),
     ...listed.map((show) => [showPath(show.id, show.title), lastChange(show)]),
@@ -328,7 +328,7 @@ async function main() {
   await writeFile(join(dist, "sitemap.xml"), sitemap(catalog, people));
 
   const paths = [
-    PATHS.home, PATHS.seasons, PATHS.search, PATHS.tierList, PATHS.about, PATHS.aboutEn,
+    PATHS.home, PATHS.seasons, PATHS.search, PATHS.tierList, PATHS.about, PATHS.aboutSite, PATHS.aboutEn,
     ...PLATFORM_PAGES.map((platform) => platformPath(platform.slug)),
     ...catalog.seasons.map((season) => seasonPath(season.key)),
     ...catalog.shows.map((show) => showPath(show.id, show.title)),

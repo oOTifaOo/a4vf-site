@@ -7,7 +7,7 @@ import { loadArchivedIds, loadArchivedShow, loadSeasonIfArchived, loadSynopsis }
 import { defaultSeason, loadCatalog } from './domain/catalog.js';
 import { isFollowing } from './domain/follow.js';
 import { worksOf } from './domain/people.js';
-import { aboutEnSeo, aboutSeo, homeSeo, mineSeo, notFoundSeo, personSeo, platformSeo, searchSeo, seasonSeo, shareListSeo, showSeo, tierListSeo } from './domain/seo.js';
+import { aboutEnSeo, aboutSeo, aboutSiteSeo, homeSeo, mineSeo, notFoundSeo, personSeo, platformSeo, searchSeo, seasonSeo, shareListSeo, showSeo, tierListSeo } from './domain/seo.js';
 import { html, mount } from './lib/html.js';
 import { hasVietnameseRelease, legacyHashPath, PATHS, seasonKeyFromSlug, showPath } from './lib/paths.js';
 import { initAnalytics, trackPageView } from './ui/analytics.js';
@@ -20,6 +20,7 @@ import { applySeo } from './ui/seo.js';
 import { initThemeToggle } from './ui/theme.js';
 import { clearTooltips, initTooltips } from './ui/tooltips.js';
 import { mountAbout } from './views/about.js';
+import { mountAboutSite } from './views/about-site.js';
 import { mountDetail } from './views/detail.js';
 import { mountHome } from './views/home.js';
 import { mountPerson } from './views/person.js';
@@ -144,6 +145,12 @@ const ROUTES = [
     nav: 'gioi-thieu',
     seo: aboutSeo,
     render: () => mountAbout(outlet),
+  },
+  {
+    pattern: /^\/ve-website$/,
+    nav: 've-website',
+    seo: aboutSiteSeo,
+    render: () => mountAboutSite(outlet),
   },
   {
     pattern: /^\/en\/about$/,
