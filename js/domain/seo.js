@@ -195,7 +195,7 @@ function showJsonLd(show, season, path, people) {
       '@context': 'https://schema.org',
       '@type': isMovie ? 'Movie' : 'TVSeries',
       name: show.title,
-      alternateName: [...new Set([show.altTitle, show.englishTitle, ...show.aliases].filter(Boolean))],
+      alternateName: [...new Set([show.shortTitle, show.altTitle, show.englishTitle, ...show.aliases].filter(Boolean))],
       url: absolute(path),
       ...(show.poster ? { image: show.poster } : {}),
       ...(show.synopsis ? { description: truncateWords(show.synopsis, 500) } : {}),
@@ -218,7 +218,7 @@ function showJsonLd(show, season, path, people) {
 export function showSeo(show, season, now = Date.now(), people = new Map()) {
   const path = showPath(show.id, show.title);
   return {
-    title: withBrand(`${show.title} ${vietnameseLabel(show)}: lịch chiếu và nơi xem`),
+    title: withBrand(`${show.shortTitle || show.title} ${vietnameseLabel(show)}: lịch chiếu và nơi xem`),
     description: truncateWords(showFacts(show, season, now), MAX_DESCRIPTION),
     path,
     image: show.poster,

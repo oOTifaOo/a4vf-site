@@ -63,6 +63,7 @@ export function normalizeShow(raw, index) {
     altTitle: raw.alt,
     englishTitle: raw.en ?? '',
     aliases: raw.ak ?? [],
+    shortTitle: raw.sn || '',
     searchText: [raw.t, raw.en, raw.alt, ...(raw.ak ?? [])].filter(Boolean).join(' '),
     firstAiredAt: platforms[0].firstAiredAt || raw.first,
     episodes: raw.eps,
